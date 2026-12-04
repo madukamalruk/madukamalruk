@@ -19,12 +19,6 @@
   <tr><td><b>Blog</b></td><td><a href="https://blog.madukamalruk.com.lk/">blog.madukamalruk.com.lk</a></td></tr>
 </table>
 
-<br/>
-
-<div align="center">
-  <img src="assets/neofetch.svg" width="100%" alt="G. Maduka Malruk. Electrical Engineering Undergraduate at University of Moratuwa. Focused on autonomous robotics, embedded systems, and PCB design. Sri Lanka, UTC+05:30 (SLST). Open to embedded systems and robotics internships. EESoc-UOM. GitHub achievements include Pull Shark, Pair Extraordinaire, Quickdraw, and YOLO. Plan complete: Micromouse V2.0 and Neo-Mouse PCB. In progress: exploring embedded control and DSP." />
-</div>
-
 ## 01 · About
 
 I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in between — from schematic capture and 4-layer layout to PID wall-following and flood-fill navigation. Between boards, hiking and camping across Sri Lanka (Knuckles, Raksagala, Hantane) and mobile &amp; portrait photography keep me grounded.
@@ -78,31 +72,17 @@ I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/madukamalruk/Micromouse-V2.0"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-Micromouse-V2.0.svg" width="100%" alt="Micromouse-V2.0" /></a>
-<sub><b>Micromouse V2.0</b> · Arduino Nano (ATmega328P) · 3× VL53L0X ToF · N20 encoders + TB6612FNG · PD wall-following · 16×16 flood-fill with the verified map stored in EEPROM · MazeMaster 2026 finalist</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/madukamalruk/uom-maze-solver-2025"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-uom-maze-solver-2025.svg" width="100%" alt="uom-maze-solver-2025" /></a>
-<sub><b>UoM Maze Solver 2025</b> · Arduino Uno · ultrasonic wall sensing + IR finish detection · no encoders · PID wall-following · flood-fill on a 9×9 maze · Team G16, UoM Electrical Engineering</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/madukamalruk/robo-mouse-v5-pcb"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-robo-mouse-v5-pcb.svg" width="100%" alt="robo-mouse-v5-pcb" /></a>
-<sub><b>Robo-Mouse v5 PCB</b> · 4-layer KiCad board (F / In1 / In2 / B.Cu) · STM32F405 · 25 MHz crystal · <i>archived, superseded by Neo-Mouse-PCB</i></sub>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/madukamalruk/Neo-Mouse-PCB"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-Neo-Mouse-PCB.svg" width="100%" alt="Neo-Mouse-PCB" /></a>
-<sub><b>Neo-Mouse PCB</b> · Altium Designer · STM32F405RGT6 @ 168 MHz · ICM-42688-P IMU · DRV8833 driver · 4× VL53L0X + 4× IR emitter/receiver pairs · 2S LiPo → 5 V → 3.3 V LDO rails</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/madukamalruk/jac-personal-planner"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-jac-personal-planner.svg" width="100%" alt="jac-personal-planner" /></a>
-<sub><b>Jac Personal Planner</b> · full-stack Jac · object-spatial graph of task, event and habit nodes · ByLLM agent walkers for scheduling and reflection · web + mobile front ends</sub>
+<a href="https://github.com/madukamalruk/uom-maze-solver-2025"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-uom-maze-solver-2025.svg" width="100%" alt="uom-maze-solver-2025" /></a>
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/madukamalruk/unipathlk-v1"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-unipathlk-v1.svg" width="100%" alt="unipathlk-v1" /></a>
-<sub><b>UniPath LK</b> · Jac 0.16.7 object-spatial walkers over 37 verified programmes · ByLLM planner with a deterministic rules fallback · AI Hackathon 2026 submission</sub>
 </td>
 </tr>
 </table>
@@ -133,15 +113,11 @@ I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in
 <br/>
 
 <div align="center">
-  <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub stats" />
+  <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub telemetry and streak" />
   <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/languages.svg" alt="Top languages by share of code in public repositories" />
 </div>
 
 <br/>
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=madukamalruk&theme=synthwave&hide_border=true&background=0D1117" alt="Streak stats" />
-</div>
 
 <div align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=madukamalruk&amp;theme=github_dark&amp;animation=rgb-soft" width="100%" alt="GitHub profile details and contribution activity for madukamalruk" />
@@ -150,16 +126,22 @@ I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in
 <br/>
 
 <div align="center">
-  <a href="https://github.com/madukamalruk/madukamalruk/tree/main/scripts">
-    <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/snippet.svg" width="100%" alt="Code snippet of the day from a public profile generator" />
-  </a>
-  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/licenses.svg" width="48%" alt="License distribution across public non-fork repositories" />
-  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/octocat-stats.svg" width="48%" alt="Octocat stats showing total stars, commits, pull requests, issues, and external repositories contributed to" />
+  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/octocat-stats.svg" width="100%" alt="GitHub summary and repository licenses" />
 </div>
 
 <p align="center"><img src="assets/trace-divider.svg" width="100%" alt="" /></p>
 
-## 06 · Contact
+## 06 · Code Snippet of the Day
+
+<div align="center">
+  <a href="https://github.com/madukamalruk/madukamalruk/tree/main/scripts">
+    <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/snippet.svg" width="100%" alt="Code snippet of the day in maduka@lab zsh terminal" />
+  </a>
+</div>
+
+<p align="center"><img src="assets/trace-divider.svg" width="100%" alt="" /></p>
+
+## 07 · Contact
 
 <div align="center">
   <a href="mailto:madukageeganage@gmail.com"><img src="https://api.iconify.design/mdi/email-outline.svg?color=%239BA3B4" width="26" height="26" alt="Email" /></a>&nbsp;&nbsp;&nbsp;&nbsp;

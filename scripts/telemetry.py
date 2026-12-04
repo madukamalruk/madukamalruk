@@ -37,10 +37,8 @@ TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
 FEATURED = [
     "Micromouse-V2.0",
-    "uom-maze-solver-2025",
-    "robo-mouse-v5-pcb",
     "Neo-Mouse-PCB",
-    "jac-personal-planner",
+    "uom-maze-solver-2025",
     "unipathlk-v1",
 ]
 # Keep the diagnostics diversity score comparable with previous runs.
@@ -261,7 +259,7 @@ def tile(x, y, w, h, label) -> str:
 
 
 def card_diag(base, years, days) -> str:
-    w, h = 490, 290
+    w, h = 490, 310
     year = max(years)
     cur = years[year]
     total_all = sum(v["contributionCalendar"]["totalContributions"] for v in years.values())
@@ -274,121 +272,98 @@ def card_diag(base, years, days) -> str:
     langs = lang_totals(base["owned"]["nodes"], DIVERSITY_EXCLUDE)
     idx = diversity(langs)
 
-    tw, th, gap = 224, 100, 10
-    xs, ys = (16, 16 + tw + gap), (52, 52 + th + gap)
+    tw, th, gap = 218, 108, 10
+    xs, ys = (22, 22 + tw + gap), (58, 58 + th + gap)
     out = []
 
-    # A · total contributions (hero metric)
-    x, y = xs[0], ys[0]
-    out.append(tile(x, y, tw, th, "TOTAL CONTRIBUTIONS"))
-    out.append(f'<text x="{x + 14}" y="{y + 64}" font-size="36" font-weight="700" fill="{TEXT}" class="fade">{fmt(total_all)}</text>')
-    out.append(f'<text x="{x + 14}" y="{y + 86}" font-size="10" fill="{CYAN}">+{fmt(this_year)} in {year}</text>')
-    out.append(f'<text x="{x + tw - 14}" y="{y + 86}" font-size="9" fill="{DIM}" text-anchor="end">since {base["createdAt"][:4]}</text>')
+    def subtile(tx, ty, label):
+        return (f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="12" fill="#1C1F26" '
+                f'stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>\n'
+                f'<text x="{tx + 14}" y="{ty + 22}" font-size="11" font-weight="500" fill="#8E95A2">{esc(label)}</text>')
 
-    # B · commits + streak ring
+    # A · total contributions
+    x, y = xs[0], ys[0]
+    out.append(subtile(x, y, "Total Contributions"))
+    out.append(f'<text x="{x + 14}" y="{y + 66}" font-size="34" font-weight="700" fill="#F5F5F7">{fmt(total_all)}</text>')
+    out.append(f'<text x="{x + 14}" y="{y + 92}" font-size="11" font-weight="500" fill="#0A84FF">+{fmt(this_year)} in {year}</text>')
+    out.append(f'<text x="{x + tw - 14}" y="{y + 92}" font-size="11" fill="#8E95A2" text-anchor="end">since {base["createdAt"][:4]}</text>')
+
+    # B · streak + commits (merged)
     x, y = xs[1], ys[0]
-    out.append(tile(x, y, tw, th, f"COMMITS · {year}"))
-    out.append(f'<text x="{x + 14}" y="{y + 64}" font-size="30" font-weight="700" fill="{TEXT}" class="fade">{fmt(commits)}</text>')
-    sub = f"best streak {best_streak}d" + (f" · {prs} PRs" if prs else "")
-    out.append(f'<text x="{x + 14}" y="{y + 86}" font-size="9" fill="{DIM}">{esc(sub)}</text>')
-    cx, cy, rr = x + tw - 44, y + 52, 26
+    out.append(subtile(x, y, f"Streak · {year}"))
+    out.append(f'<text x="{x + 14}" y="{y + 66}" font-size="32" font-weight="700" fill="#30D158">{cur_streak}d</text>')
+    sub = f"best {best_streak}d · {fmt(commits)} commits"
+    out.append(f'<text x="{x + 14}" y="{y + 92}" font-size="11" fill="#8E95A2">{esc(sub)}</text>')
+    cx, cy, rr = x + tw - 38, y + 52, 22
     circ = 2 * math.pi * rr
     frac = min(cur_streak / best_streak, 1) if best_streak else 0
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="4"/>')
-    out.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="{CYAN}" stroke-width="4" stroke-linecap="round" '
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="4.5"/>')
+    out.append(f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="none" stroke="#30D158" stroke-width="4.5" stroke-linecap="round" '
                f'stroke-dasharray="{circ * frac:.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"/>')
-    out.append(f'<text x="{cx}" y="{cy + 4}" font-size="14" font-weight="700" fill="{TEXT}" text-anchor="middle">{cur_streak}d</text>')
-    out.append(f'<text x="{cx}" y="{cy + 40}" font-size="8" fill="{DIM}" text-anchor="middle" letter-spacing="1">STREAK</text>')
+    out.append(f'<text x="{cx}" y="{cy + 4}" font-size="11" font-weight="600" fill="#F5F5F7" text-anchor="middle">{prs} PRs</text>')
 
     # C · repositories + stars
     x, y = xs[0], ys[1]
-    out.append(tile(x, y, tw, th, "SHIPPED"))
+    out.append(subtile(x, y, "Shipped"))
     half = tw // 2
-    out.append(f'<text x="{x + 14}" y="{y + 64}" font-size="30" font-weight="700" fill="{TEXT}" class="fade">{repos}</text>')
-    out.append(f'<text x="{x + 14}" y="{y + 86}" font-size="9" fill="{DIM}">public repos</text>')
-    out.append(f'<line x1="{x + half + .5}" y1="{y + 36}" x2="{x + half + .5}" y2="{y + 88}" {HAIR}/>')
-    out.append(f'<text x="{x + half + 14}" y="{y + 64}" font-size="30" font-weight="700" fill="{AMBER}" class="fade">{stars}</text>')
-    out.append(f'<text x="{x + half + 14}" y="{y + 86}" font-size="9" fill="{DIM}">stars earned</text>')
+    out.append(f'<text x="{x + 14}" y="{y + 66}" font-size="30" font-weight="700" fill="#F5F5F7">{repos}</text>')
+    out.append(f'<text x="{x + 14}" y="{y + 92}" font-size="11" fill="#8E95A2">public repos</text>')
+    out.append(f'<line x1="{x + half}" y1="{y + 36}" x2="{x + half}" y2="{y + 94}" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1"/>')
+    out.append(f'<text x="{x + half + 14}" y="{y + 66}" font-size="30" font-weight="700" fill="#FF9F0A">{stars}</text>')
+    out.append(f'<text x="{x + half + 14}" y="{y + 92}" font-size="11" fill="#8E95A2">stars earned</text>')
 
     # D · stack diversity
     x, y = xs[1], ys[1]
-    out.append(tile(x, y, tw, th, "STACK DIVERSITY"))
-    out.append(f'<text x="{x + 14}" y="{y + 64}" font-size="30" font-weight="700" fill="{TEXT}" class="fade">{idx:.2f}</text>')
-    out.append(f'<text x="{x + tw - 14}" y="{y + 64}" font-size="10" fill="{DIM}" text-anchor="end">{len(langs)} languages</text>')
+    out.append(subtile(x, y, "Stack Diversity"))
+    out.append(f'<text x="{x + 14}" y="{y + 66}" font-size="30" font-weight="700" fill="#F5F5F7">{idx:.2f}</text>')
+    out.append(f'<text x="{x + tw - 14}" y="{y + 66}" font-size="11" fill="#8E95A2" text-anchor="end">{len(langs)} languages</text>')
     lit = round(idx * 10)
     for k in range(10):
         on = k < lit
-        out.append(f'<rect x="{x + 14 + k * 20}" y="{y + 80}" width="16" height="4" rx="1" '
-                   f'fill="{CYAN if on else "#FFFFFF"}" fill-opacity="{1 if on else .08}"/>')
+        out.append(f'<rect x="{x + 14 + k * 19}" y="{y + 84}" width="15" height="5" rx="2.5" '
+                   f'fill="{"#0A84FF" if on else "#FFFFFF"}" fill-opacity="{1 if on else .10}"/>')
 
-    out.append(f'<text x="16" y="{h - 12}" font-size="9" fill="{DIM}">github.com/{USER}</text>')
-    return frame(w, h, "TELEMETRY", "MM-T1", "\n".join(out), "GitHub statistics for " + USER)
+    out.append(f'<text x="22" y="{h - 14}" font-size="11" fill="#6E7681">github.com/{USER}</text>')
+    out.append(f'<text x="{w - 22}" y="{h - 14}" font-size="11" fill="#6E7681" text-anchor="end">Updated {esc(stamp())}</text>')
+    return apple_frame(w, h, "Telemetry", f"Since {base['createdAt'][:4]}", "\n".join(out), "GitHub statistics for " + USER)
 
 
 def card_langs(base) -> str:
-    top = lang_totals(base["public"]["nodes"])[:8]
-    w, inset, first_y, row_h, track = 760, 34, 98, 30, 516
-    h = first_y + max(1, len(top)) * row_h + 13
-    rows = []
+    w, h = 490, 310
+    top = lang_totals(base["public"]["nodes"])[:6]
+    palette = ("#0A84FF", "#5E5CE6", "#30D158", "#FF9F0A", "#FF375F", "#64D2FF")
+    out = []
     for i, (name, share) in enumerate(top):
-        y = first_y + i * row_h
-        label = name if len(name) <= 17 else name[:16] + "…"
-        rows.extend([
-            f'<text x="{inset}" y="{y + 5}" font-weight="600">{esc(label)}</text>',
-            f'<rect x="158" y="{y - 6}" width="{track}" height="12" rx="6" fill="#27252F"/>',
-            f'<rect x="158" y="{y - 6}" width="{track * share:.2f}" height="12" rx="6" fill="url(#bar)"/>',
-            f'<text x="{w - inset}" y="{y + 5}" text-anchor="end" fill="#C0BACB">{share:.1%}</text>',
-        ])
-    if not rows:
-        rows.append(f'<text x="{inset}" y="{first_y + 5}" fill="#AAA5B3">No language data available</text>')
+        y = 78 + i * 36
+        label = name if len(name) <= 16 else name[:15] + "…"
+        col = palette[i % len(palette)]
+        bar_w = max(round(220 * share, 1), 6.0)
+        out.append(f'<text x="22" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{esc(label)}</text>')
+        out.append(f'<rect x="176" y="{y - 9}" width="220" height="10" rx="5" fill="#23262F"/>')
+        out.append(f'<rect x="176" y="{y - 9}" width="{bar_w}" height="10" rx="5" fill="{col}"/>')
+        out.append(f'<text x="{w - 22}" y="{y}" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">{share:.1%}</text>')
+    if not top:
+        out.append('<text x="22" y="78" font-size="13" fill="#8E95A2">No language data available</text>')
+    out.append(f'<text x="22" y="{h - 14}" font-size="11" fill="#6E7681">Public non-fork repositories</text>')
+    out.append(f'<text x="{w - 22}" y="{h - 14}" font-size="11" fill="#6E7681" text-anchor="end">By byte share</text>')
     description = ", ".join(f"{name} {share:.1%}" for name, share in top) or "No language data available"
-    body = "\n  ".join(rows)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"
-     role="img" aria-labelledby="title description">
-  <title id="title">Top Languages</title>
-  <desc id="description">Share of language bytes in public non-fork repositories. {esc(description)}.</desc>
-  <defs>
-    <linearGradient id="bar">
-      <stop offset="0" stop-color="#8960F6"/>
-      <stop offset="1" stop-color="#DE60A1"/>
-    </linearGradient>
-  </defs>
-  <rect width="{w}" height="{h}" rx="12" fill="#131218"/>
-  <g font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#F5F2F8">
-    <text x="{inset}" y="40" font-size="22" font-weight="700">Top Languages</text>
-    <text x="{inset}" y="63" fill="#AAA5B3">Aggregated from public owned repositories</text>
-    {body}
-  </g>
-</svg>'''
+    return apple_frame(w, h, "Top Languages", f"Top {len(top)}", "\n".join(out), description)
 
 
 def card_repo(repo) -> str:
-    w, h = 490, 150
-    lang = repo["primaryLanguage"] or {"name": "Hardware / KiCad", "color": "#C9A227"}
-    desc = repo["description"] or "PCB design files — schematics, layout and fabrication outputs."
-    lines = wrap(desc, 62, 3)
-    out = [f'<text x="22" y="{60 + i * 16}" font-size="11" fill="#9AA9BC">{esc(l)}</text>' for i, l in enumerate(lines)]
-    out.append(f'<circle cx="28" cy="126" r="5" fill="{lang["color"] or "#8b949e"}"/>')
-    out.append(f'<text x="40" y="130" font-size="11" fill="{TEXT}">{esc(lang["name"])}</text>')
-    out.append(f'<text x="210" y="130" font-size="11" fill="{AMBER}">★ {repo["stargazerCount"]}</text>')
-    out.append(f'<text x="262" y="130" font-size="11" fill="{DIM}">⑂ {repo["forkCount"]}</text>')
-    out.append(f'<text x="310" y="130" font-size="10" fill="{DIM}">push {ago(repo["pushedAt"])}</text>')
-    # tiny QFP chip in the corner
-    cx, cy = w - 54, 84
-    out.append(f'<rect x="{cx - 14}" y="{cy - 14}" width="28" height="28" rx="2" fill="#111" stroke="#444"/>')
-    for k in range(4):
-        o = -9 + k * 6
-        out += [f'<rect x="{cx + o}" y="{cy - 19}" width="3" height="5" fill="#C9A227"/>',
-                f'<rect x="{cx + o}" y="{cy + 14}" width="3" height="5" fill="#C9A227"/>',
-                f'<rect x="{cx - 19}" y="{cy + o}" width="5" height="3" fill="#C9A227"/>',
-                f'<rect x="{cx + 14}" y="{cy + o}" width="5" height="3" fill="#C9A227"/>']
-    out.append(f'<circle cx="{cx - 8}" cy="{cy - 8}" r="2" fill="#333"/>')
-    body = "\n".join(out)
-    return frame(w, h, repo["name"], "REPO", body, f"{repo['name']} repository", sync=False)
+    w, h = 490, 122
+    lang = repo["primaryLanguage"] or {"name": "Hardware / KiCad", "color": "#FF9F0A"}
+    desc = repo["description"] or "PCB design files, schematics, and fabrication outputs."
+    lines = wrap(desc, 58, 2)
+    out = [f'<text x="22" y="{62 + i * 19}" font-size="12.5" fill="#98A0AD">{esc(l)}</text>' for i, l in enumerate(lines)]
+    out.append(f'<circle cx="27" cy="{h - 19}" r="4.5" fill="{lang["color"] or "#8E95A2"}"/>')
+    out.append(f'<text x="38" y="{h - 15}" font-size="12" font-weight="500" fill="#E5E5EA">{esc(lang["name"])}</text>')
+    out.append(f'<text x="{w - 22}" y="{h - 15}" font-size="12" font-weight="600" fill="#FF9F0A" text-anchor="end">★ {repo["stargazerCount"]}</text>')
+    return apple_frame(w, h, repo["name"], f"Updated {ago(repo['pushedAt'])}", "\n".join(out), f"{repo['name']} repository")
 
 
 def card_snippet(today: dt.date) -> str:
-    # Rotate through curated public functions without fetching or displaying arbitrary files.
+    # Rotate through curated public functions inside the maduka@lab terminal window.
     samples = (
         ("build_banner.py", "sine_path"),
         ("build_banner.py", "square_path"),
@@ -401,20 +376,36 @@ def card_snippet(today: dt.date) -> str:
                 if isinstance(node, ast.FunctionDef) and node.name == function)
     lines = source.splitlines()[node.lineno - 1:node.end_lineno]
     shown = lines[:8] + (["    …"] if len(lines) > 8 else [])
-    body = [
-        f'<text x="18" y="60" font-size="11" fill="{CYAN}">'
-        f'{esc(f"scripts/{filename}:{node.lineno}")}</text>',
+    w, h = 844, 128 + 22 * len(shown)
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Code Snippet of the Day">',
+        f'<title>Code Snippet of the Day · {esc(function)}</title>',
+        f'<style>',
+        f'  text {{ font-family: {MONO}; font-size: 13px; fill: #E6EDF5; }}',
+        f'  .cur {{ animation: cur 1.1s steps(1) infinite; }}',
+        f'  @keyframes cur {{ 50% {{ opacity: 0; }} }}',
+        f'  @media (prefers-reduced-motion: reduce) {{ .cur {{ animation: none; }} }}',
+        f'</style>',
+        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="#06070A" stroke="#1C2330"/>',
+        f'<path d="M1 12a11 11 0 0 1 11-11h{w - 24}a11 11 0 0 1 11 11v24H1Z" fill="#0A0D14"/>',
+        '<circle cx="20" cy="18" r="5" fill="#FF5F56"/><circle cx="38" cy="18" r="5" fill="#FFBD2E"/><circle cx="56" cy="18" r="5" fill="#27C93F"/>',
+        f'<text x="{w // 2}" y="22" fill="#8E95A2" text-anchor="middle">maduka@lab — zsh</text>',
+        f'<text x="24" y="64" fill="#3DD68C">~ % <tspan fill="#E6EDF5">code-snippet --today</tspan>'
+        f'<tspan fill="#6E7681">   # {esc(f"scripts/{filename}:{node.lineno}")} ({today.isoformat()})</tspan></text>',
     ]
     for offset, line in enumerate(shown):
-        y = 83 + offset * 16
-        line = line if len(line) <= 79 else line[:78] + "…"
+        y = 94 + offset * 22
+        line = line if len(line) <= 84 else line[:83] + "…"
         code = line.lstrip(" ")
-        x = 44 + round((len(line) - len(code)) * 7.2, 1)
-        body.append(f'<text x="{x}" y="{y}" font-size="12" fill="{TEXT}">{esc(code)}</text>')
+        x = 64 + round((len(line) - len(code)) * 7.8, 1)
         if offset < min(len(lines), 8):
-            body.append(f'<text x="32" y="{y}" font-size="10" fill="#9AA9BC" text-anchor="end">{node.lineno + offset}</text>')
-    return frame(700, 100 + 16 * len(shown), "CODE SNIPPET OF THE DAY", today.isoformat(),
-                 "\n".join(body), f"{function} from scripts/{filename}", sync=False)
+            out.append(f'<text x="46" y="{y}" fill="#6E7681" text-anchor="end">{node.lineno + offset}</text>')
+        out.append(f'<text x="{x}" y="{y}" fill="#E6EDF5">{esc(code)}</text>')
+    cy = 104 + 22 * len(shown)
+    out.append(f'<text x="24" y="{cy}" fill="#3DD68C">~ %</text>')
+    out.append(f'<rect class="cur" x="56" y="{cy - 13}" width="9" height="16" fill="#00E5FF"/>')
+    out.append('</svg>')
+    return "\n".join(out)
 
 
 SANS = "-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,sans-serif"
@@ -471,23 +462,60 @@ def card_licenses(repos) -> str:
 
 
 def card_octocat(base, years) -> str:
+    """Unified Apple-themed GitHub Summary + Licenses card."""
+    repos = base["public"]["nodes"]
     metrics = (
-        ("Total Stars", sum(repo["stargazerCount"] for repo in base["public"]["nodes"]), "#FF9F0A"),
+        ("Total Stars", sum(repo["stargazerCount"] for repo in repos), "#FF9F0A"),
         ("Commits", sum(year["totalCommitContributions"] for year in years.values()), "#0A84FF"),
         ("Pull Requests", sum(year["totalPullRequestContributions"] for year in years.values()), "#30D158"),
         ("Issues", sum(year["totalIssueContributions"] for year in years.values()), "#5E5CE6"),
         ("Contributed to", base["contributed"]["totalCount"], "#64D2FF"),
     )
+    counts = Counter()
+    for repo in repos:
+        license_info = repo["licenseInfo"]
+        if license_info is None:
+            name = "Unspecified"
+        elif license_info["spdxId"] in (None, "NOASSERTION"):
+            name = "Other"
+        else:
+            name = license_info["spdxId"]
+        counts[name] += 1
+    ranked_lic = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))[:3]
+    total_repos = max(len(repos), 1)
+
+    w, h = 700, 248
     body = []
     for i, (label, count, col) in enumerate(metrics):
-        y = 72 + i * 32
-        body.append(f'<circle cx="26" cy="{y - 4}" r="3.5" fill="{col}"/>')
-        body.append(f'<text x="38" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{label}</text>')
-        body.append(f'<text x="468" y="{y}" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">{count:,}</text>')
-        if i < len(metrics) - 1:
-            body.append(f'<line x1="22" y1="{y + 12}" x2="468" y2="{y + 12}" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>')
+        col_idx = 0 if i < 3 else 1
+        row_idx = i if i < 3 else i - 3
+        x0 = 24 if col_idx == 0 else 366
+        x1 = 334 if col_idx == 0 else w - 24
+        y = 70 + row_idx * 30
+        body.append(f'<circle cx="{x0 + 4}" cy="{y - 4}" r="3.5" fill="{col}"/>')
+        body.append(f'<text x="{x0 + 16}" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{label}</text>')
+        body.append(f'<text x="{x1}" y="{y}" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">{count:,}</text>')
+
+    body.append(f'<line x1="24" y1="158" x2="{w - 24}" y2="158" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1"/>')
+    body.append(f'<text x="24" y="182" font-size="12" font-weight="600" fill="#8E95A2">Licenses</text>')
+    body.append(f'<text x="{w - 24}" y="182" font-size="12" fill="#8E95A2" text-anchor="end">{len(repos)} public repos</text>')
+
+    bar_x, bar_w, bar_y = 24, w - 48, 196
+    lic_colors = ("#30D158", "#0A84FF", "#8E95A2")
+    acc = 0.0
+    legend_x = 24
+    ordered_lic = sorted(ranked_lic, key=lambda kv: (0 if kv[0] == "MIT" else 1, -kv[1]))
+    for idx, (lname, lcount) in enumerate(ordered_lic):
+        seg = round(bar_w * lcount / total_repos, 1)
+        col = lic_colors[idx % len(lic_colors)]
+        body.append(f'<rect x="{bar_x + acc:.1f}" y="{bar_y}" width="{seg:.1f}" height="8" rx="4" fill="{col}"/>')
+        acc += seg + 3
+        body.append(f'<circle cx="{legend_x + 4}" cy="224" r="3.5" fill="{col}"/>')
+        body.append(f'<text x="{legend_x + 14}" y="228" font-size="12" font-weight="500" fill="#E5E5EA">{esc(lname)} ({lcount})</text>')
+        legend_x += 120 + len(lname) * 6
+
     label = ", ".join(f"{name}: {count:,}" for name, count, _ in metrics)
-    return apple_frame(490, 248, "GitHub Summary", "All time", "\n".join(body), label)
+    return apple_frame(w, h, "GitHub Summary", "All time", "\n".join(body), label)
 
 
 def main() -> None:
