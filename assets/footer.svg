@@ -1,21 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" role="img" aria-label="End of datasheet">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 124" width="1200" height="124" role="img" aria-labelledby="title">
+  <title id="title">MADUKZ SPACE · End of datasheet</title>
   <style>
-    text { font-family: 'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace; }
-    .p { stroke-dasharray: 26 600; animation: f 3.2s linear infinite; }
-    .p2 { animation-delay: -1.6s; }
-    @keyframes f { from { stroke-dashoffset: 626 } to { stroke-dashoffset: 0 } }
-    .blink { animation: b 1.2s steps(1) infinite; }
-    @keyframes b { 50% { opacity: .15 } }
+    .spectrum { animation: flow 12s linear infinite; }
+    @keyframes flow { to { transform:translateX(-600px); } }
+    @media (prefers-reduced-motion:reduce) { .spectrum { animation:none; } }
   </style>
-  <defs><filter id="g"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <path d="M0 40 H360 L390 70 H560" fill="none" stroke="#B87333" stroke-width="3"/>
-  <path d="M1200 40 H840 L810 70 H640" fill="none" stroke="#2F6FB0" stroke-width="3"/>
-  <path class="p" d="M0 40 H360 L390 70 H560" fill="none" stroke="#eaffff" stroke-width="3" filter="url(#g)"/>
-  <path class="p p2" d="M1200 40 H840 L810 70 H640" fill="none" stroke="#eaffff" stroke-width="3" filter="url(#g)"/>
-  <rect x="560" y="50" width="80" height="40" rx="3" fill="#111" stroke="#555"/>
-  <rect x="566" y="44" width="6" height="6" fill="#C9A227"/><rect x="566" y="90" width="6" height="6" fill="#C9A227"/><rect x="578" y="44" width="6" height="6" fill="#C9A227"/><rect x="578" y="90" width="6" height="6" fill="#C9A227"/><rect x="590" y="44" width="6" height="6" fill="#C9A227"/><rect x="590" y="90" width="6" height="6" fill="#C9A227"/><rect x="602" y="44" width="6" height="6" fill="#C9A227"/><rect x="602" y="90" width="6" height="6" fill="#C9A227"/><rect x="614" y="44" width="6" height="6" fill="#C9A227"/><rect x="614" y="90" width="6" height="6" fill="#C9A227"/><rect x="626" y="44" width="6" height="6" fill="#C9A227"/><rect x="626" y="90" width="6" height="6" fill="#C9A227"/>
-  <text x="600" y="74" font-size="11" fill="#bbb" text-anchor="middle">MM-29</text>
-  <circle cx="360" cy="40" r="5" fill="#C9A227"/><circle cx="840" cy="40" r="5" fill="#C9A227"/>
-  <circle class="blink" cx="600" cy="62" r="2.5" fill="#3DD68C"/>
-  <text x="600" y="114" font-size="12" fill="#5A6E85" text-anchor="middle" letter-spacing="3">MADUKZ SPACE · END OF DATASHEET · BUILT ON A BENCH IN SRI LANKA</text>
+  <defs>
+    <linearGradient id="rgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0.000000" stop-color="#E5484D"/><stop offset="0.111111" stop-color="#3DD68C"/><stop offset="0.222222" stop-color="#5865F2"/><stop offset="0.333333" stop-color="#E5484D"/><stop offset="0.444444" stop-color="#3DD68C"/><stop offset="0.555556" stop-color="#5865F2"/><stop offset="0.666667" stop-color="#E5484D"/><stop offset="0.777778" stop-color="#3DD68C"/><stop offset="0.888889" stop-color="#5865F2"/><stop offset="1.000000" stop-color="#E5484D"/></linearGradient>
+  </defs>
+  <path class="spectrum" d="M0 48C100 14 200 14 300 48S500 82 600 48S800 14 900 48S1100 82 1200 48S1400 14 1500 48S1700 82 1800 48V124H0Z" fill="url(#rgb)"/>
+  <path d="M0 80C163 55 260 74 414 90S631 79 750 76S989 74 1200 80V124H0Z" fill="#06070A" opacity=".64"/>
+  <text x="600" y="104" fill="#F2F7FF" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="16" text-anchor="middle" letter-spacing="2">MADUKZ SPACE · END OF DATASHEET</text>
 </svg>

@@ -2,7 +2,7 @@ name: Profile cards
 
 # Rebuilds the live images used in README.md and force-pushes them to the
 # `output` branch:
-#   - stats + language cards and project cards (scripts/telemetry.py)
+#   - diagnostics, languages, featured projects, snippet, licenses and Octocat stats
 #   - contribution snake
 
 on:
@@ -26,10 +26,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Stats, language and project cards
+      - name: Generate profile telemetry and project cards
         env:
           # Optional: add a classic PAT (scopes: repo, read:user) as METRICS_TOKEN
-          # so private repositories count towards the language card.
+          # so private repositories count towards the diagnostics diversity score.
           GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: python3 scripts/telemetry.py --out dist

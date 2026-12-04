@@ -5,12 +5,15 @@ Pulls data from the GitHub GraphQL + REST APIs and renders self-hosted SVG cards
 so the README never depends on a shared public stats instance going down again.
 
   dist/diagnostics.svg    contribution / repo counters
-  dist/languages.svg      language mix, colour-coded like a resistor
+  dist/languages.svg      top language shares across public non-fork repositories
   dist/repo-<name>.svg    pinned-project cards (live stars, forks, last push)
+  dist/snippet.svg        daily excerpt from a public profile generator
+  dist/licenses.svg       license mix across owned public non-forks
+  dist/octocat-stats.svg  compact public repo and contribution counters
 
 Env:
   GH_TOKEN  token used for the API (GITHUB_TOKEN in Actions, or a PAT with
-            `repo` + `read:user` to include private-repo languages)
+            `repo` + `read:user` to include private repos in the diagnostics diversity score)
   GH_USER   defaults to madukamalruk
 
     python scripts/telemetry.py --out dist
@@ -18,6 +21,8 @@ Env:
 from __future__ import annotations
 
 import argparse
+import ast
+from collections import Counter
 import datetime as dt
 import html
 import json
@@ -38,8 +43,8 @@ FEATURED = [
     "jac-personal-planner",
     "unipathlk-v1",
 ]
-# notebooks / generated markup dwarf real source code in byte counts
-LANG_EXCLUDE = {"Jupyter Notebook", "HTML", "CSS", "TeX", "Makefile", "CMake", "Batchfile"}
+# Keep the diagnostics diversity score comparable with previous runs.
+DIVERSITY_EXCLUDE = {"Jupyter Notebook", "HTML", "CSS", "TeX", "Makefile", "CMake", "Batchfile"}
 
 TZ = dt.timezone(dt.timedelta(hours=5, minutes=30), "SLST")
 MONO = "'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace"
@@ -54,6 +59,19 @@ RED = "#E5484D"
 TEXT = "#E6EDF5"
 DIM = "#5A6E85"       # muted slate for secondary labels
 HAIR = 'stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1"'   # 1px hairline border
+
+PUBLIC_REPOS = """
+fragment PublicRepos on RepositoryConnection {
+  totalCount
+  pageInfo { hasNextPage endCursor }
+  nodes {
+    name description url stargazerCount forkCount pushedAt
+    primaryLanguage { name color }
+    licenseInfo { spdxId }
+    languages(first:100) { edges { size node { name } } }
+  }
+}
+"""
 
 # ---------------------------------------------------------------- API ----
 def _req(url: str, body: dict | None = None):
@@ -80,19 +98,32 @@ def fetch():
             name createdAt
             followers{totalCount}
             public: repositories(ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false, first:100){
-              totalCount
-              nodes{ name description url stargazerCount forkCount pushedAt
-                     primaryLanguage{name color} }
+              ...PublicRepos
             }
             owned: repositories(ownerAffiliations:OWNER, isFork:false, first:100){
               nodes{ languages(first:12, orderBy:{field:SIZE, direction:DESC}){
-                       edges{ size node{ name color } } } }
+                       edges{ size node{ name } } } }
             }
-            contributed: repositoriesContributedTo(first:1, contributionTypes:[COMMIT,PULL_REQUEST,ISSUE]){ totalCount }
+            contributed: repositoriesContributedTo(first:1, includeUserRepositories:false, contributionTypes:[COMMIT,PULL_REQUEST,ISSUE]){ totalCount }
           }
-        }""",
+        }""" + PUBLIC_REPOS,
         login=USER,
     )["user"]
+    public = base["public"]
+    page = public["pageInfo"]
+    while page["hasNextPage"]:
+        batch = gql(
+            """query($login:String!,$cursor:String!){
+              user(login:$login){
+                public: repositories(ownerAffiliations:OWNER, privacy:PUBLIC, isFork:false, first:100, after:$cursor){
+                  ...PublicRepos
+                }
+              }
+            }""" + PUBLIC_REPOS,
+            login=USER, cursor=page["endCursor"],
+        )["user"]["public"]
+        public["nodes"].extend(batch["nodes"])
+        page = batch["pageInfo"]
 
     now = dt.datetime.now(dt.timezone.utc)
     first_year = int(base["createdAt"][:4])
@@ -163,10 +194,6 @@ def frame(w: int, h: int, title: str, ref: str, body: str, label: str, sync: boo
 <title>{esc(label)}</title>
 <style>
   text {{ font-family: {MONO}; }}
-  .grow {{ transform-box: fill-box; transform-origin: left; animation: grow 1.1s cubic-bezier(.2,.8,.2,1) both; }}
-  @keyframes grow {{ from {{ transform: scaleX(0) }} }}
-  .draw {{ stroke-dasharray: 1200; animation: draw 1.6s ease-out both; }}
-  @keyframes draw {{ from {{ stroke-dashoffset: 1200 }} to {{ stroke-dashoffset: 0 }} }}
   .fade {{ animation: fade .7s ease-out both; }}
   @keyframes fade {{ from {{ opacity: 0 }} }}
 </style>
@@ -207,39 +234,24 @@ def streaks(days):
     return current, longest
 
 
-def lang_totals(base):
-    totals: dict[str, list] = {}
-    for repo in base["owned"]["nodes"]:
-        for e in repo["languages"]["edges"]:
-            name = e["node"]["name"]
-            if name in LANG_EXCLUDE:
-                continue
-            t = totals.setdefault(name, [0, e["node"]["color"] or "#8b949e"])
-            t[0] += e["size"]
-    ranked = sorted(totals.items(), key=lambda kv: -kv[1][0])
-    grand = sum(v[0] for _, v in ranked) or 1
-    return [(name, size / grand, color) for name, (size, color) in ranked]
+def lang_totals(repos, excluded=()):
+    totals = Counter()
+    for repo in repos:
+        for edge in repo["languages"]["edges"]:
+            name = edge["node"]["name"]
+            if edge["size"] > 0 and name not in excluded:
+                totals[name] += edge["size"]
+    grand = sum(totals.values()) or 1
+    ranked = sorted(totals.items(), key=lambda item: (-item[1], item[0]))
+    return [(name, size / grand) for name, size in ranked]
 
 
 def diversity(langs) -> float:
     """Normalised Shannon index: 0 = one language, 1 = perfectly even mix."""
     if len(langs) < 2:
         return 0.0
-    h = -sum(p * math.log(p) for _, p, _ in langs if p > 0)
+    h = -sum(p * math.log(p) for _, p in langs)
     return h / math.log(len(langs))
-
-
-def readable(hex_color: str) -> str:
-    """Lift very dark GitHub language colours so traces stay visible on obsidian."""
-    c = hex_color.lstrip("#")
-    if len(c) != 6:
-        return CYAN
-    r_, g_, b_ = (int(c[i:i + 2], 16) for i in (0, 2, 4))
-    lum = (0.2126 * r_ + 0.7152 * g_ + 0.0722 * b_) / 255
-    if lum >= 0.35:
-        return "#" + c
-    mix = lambda v: int(v + (255 - v) * 0.45)
-    return f"#{mix(r_):02x}{mix(g_):02x}{mix(b_):02x}"
 
 
 # ------------------------------------------------------------- cards ----
@@ -250,7 +262,7 @@ def tile(x, y, w, h, label) -> str:
 
 def card_diag(base, years, days) -> str:
     w, h = 490, 290
-    year = dt.datetime.now(TZ).year
+    year = max(years)
     cur = years[year]
     total_all = sum(v["contributionCalendar"]["totalContributions"] for v in years.values())
     this_year = cur["contributionCalendar"]["totalContributions"]
@@ -259,7 +271,7 @@ def card_diag(base, years, days) -> str:
     stars = sum(r["stargazerCount"] for r in base["public"]["nodes"])
     repos = base["public"]["totalCount"]
     cur_streak, best_streak = streaks(days)
-    langs = lang_totals(base)
+    langs = lang_totals(base["owned"]["nodes"], DIVERSITY_EXCLUDE)
     idx = diversity(langs)
 
     tw, th, gap = 224, 100, 10
@@ -314,43 +326,40 @@ def card_diag(base, years, days) -> str:
 
 
 def card_langs(base) -> str:
-    """Logic-analyser view: one channel per language, pulse width = share of code."""
-    w, h = 490, 290
-    langs = lang_totals(base)
-    top = langs[:6]
-    full = max(10, math.ceil(top[0][1] * 100 / 10) * 10) if top else 100   # full-scale in %
-    x0, x1 = 150, 420
-    span = x1 - x0
-    out = []
-
-    # time ruler
-    ry = 56
-    out.append(f'<line x1="{x0}" y1="{ry + .5}" x2="{x1}" y2="{ry + .5}" {HAIR}/>')
-    steps = 4
-    for k in range(steps + 1):
-        tx = x0 + span * k / steps
-        out.append(f'<line x1="{tx:.1f}" y1="{ry - 3}" x2="{tx:.1f}" y2="{ry + 3}" stroke="{DIM}" stroke-width="1"/>')
-        out.append(f'<line x1="{tx:.1f}" y1="{ry + 8}" x2="{tx:.1f}" y2="{h - 34}" stroke="#FFFFFF" stroke-opacity=".04" stroke-dasharray="2 4"/>')
-        out.append(f'<text x="{tx:.1f}" y="{ry - 7}" font-size="8" fill="{DIM}" text-anchor="middle">{full * k // steps}%</text>')
-    out.append(f'<path d="M{x0 - 4} {ry - 12} h8 l-4 6 z" fill="{CYAN}"/>')   # trigger marker
-
-    row_h = 30
-    for i, (name, share, color) in enumerate(top):
-        y = 80 + i * row_h
-        lo, hi = y + 9, y - 7
-        col = readable(color)
-        pw = max(2.0, span * share * 100 / full)
-        out.append(f'<text x="16" y="{y + 5}" font-size="9" fill="{DIM}">CH{i + 1}</text>')
-        out.append(f'<text x="46" y="{y + 5}" font-size="11" fill="{TEXT}">{esc(name[:12])}</text>')
-        out.append(f'<rect class="grow" x="{x0}" y="{hi}" width="{pw:.1f}" height="{lo - hi}" fill="{col}" fill-opacity=".12" '
-                   f'style="animation-delay:{i * .08:.2f}s"/>')
-        d = f"M{x0 - 8} {lo} H{x0} V{hi} H{x0 + pw:.1f} V{lo} H{x1}"
-        out.append(f'<path class="draw" d="{d}" fill="none" stroke="{col}" stroke-width="1.6" '
-                   f'stroke-linejoin="miter" style="animation-delay:{i * .08:.2f}s"/>')
-        out.append(f'<text x="{w - 16}" y="{y + 5}" font-size="11" fill="{TEXT}" text-anchor="end">{share * 100:.1f}%</text>')
-
-    out.append(f'<text x="16" y="{h - 12}" font-size="9" fill="{DIM}">{len(langs)} languages · share of bytes</text>')
-    return frame(w, h, "LANGUAGE ANALYZER", "MM-T2", "\n".join(out), "Most used languages")
+    top = lang_totals(base["public"]["nodes"])[:8]
+    w, inset, first_y, row_h, track = 760, 34, 98, 30, 516
+    h = first_y + max(1, len(top)) * row_h + 13
+    rows = []
+    for i, (name, share) in enumerate(top):
+        y = first_y + i * row_h
+        label = name if len(name) <= 17 else name[:16] + "…"
+        rows.extend([
+            f'<text x="{inset}" y="{y + 5}" font-weight="600">{esc(label)}</text>',
+            f'<rect x="158" y="{y - 6}" width="{track}" height="12" rx="6" fill="#27252F"/>',
+            f'<rect x="158" y="{y - 6}" width="{track * share:.2f}" height="12" rx="6" fill="url(#bar)"/>',
+            f'<text x="{w - inset}" y="{y + 5}" text-anchor="end" fill="#C0BACB">{share:.1%}</text>',
+        ])
+    if not rows:
+        rows.append(f'<text x="{inset}" y="{first_y + 5}" fill="#AAA5B3">No language data available</text>')
+    description = ", ".join(f"{name} {share:.1%}" for name, share in top) or "No language data available"
+    body = "\n  ".join(rows)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"
+     role="img" aria-labelledby="title description">
+  <title id="title">Top Languages</title>
+  <desc id="description">Share of language bytes in public non-fork repositories. {esc(description)}.</desc>
+  <defs>
+    <linearGradient id="bar">
+      <stop offset="0" stop-color="#8960F6"/>
+      <stop offset="1" stop-color="#DE60A1"/>
+    </linearGradient>
+  </defs>
+  <rect width="{w}" height="{h}" rx="12" fill="#131218"/>
+  <g font-family="system-ui,Segoe UI,sans-serif" font-size="13" fill="#F5F2F8">
+    <text x="{inset}" y="40" font-size="22" font-weight="700">Top Languages</text>
+    <text x="{inset}" y="63" fill="#AAA5B3">Aggregated from public owned repositories</text>
+    {body}
+  </g>
+</svg>'''
 
 
 def card_repo(repo) -> str:
@@ -378,6 +387,84 @@ def card_repo(repo) -> str:
     return frame(w, h, repo["name"], "REPO", body, f"{repo['name']} repository", sync=False)
 
 
+def card_snippet(today: dt.date) -> str:
+    # Rotate through curated public functions without fetching or displaying arbitrary files.
+    samples = (
+        ("build_banner.py", "sine_path"),
+        ("build_banner.py", "square_path"),
+        ("telemetry.py", "diversity"),
+        ("telemetry.py", "streaks"),
+    )
+    filename, function = samples[today.toordinal() % len(samples)]
+    source = Path(__file__).with_name(filename).read_text(encoding="utf-8")
+    node = next(node for node in ast.parse(source).body
+                if isinstance(node, ast.FunctionDef) and node.name == function)
+    lines = source.splitlines()[node.lineno - 1:node.end_lineno]
+    shown = lines[:8] + (["    …"] if len(lines) > 8 else [])
+    body = [
+        f'<text x="18" y="60" font-size="11" fill="{CYAN}">'
+        f'{esc(f"scripts/{filename}:{node.lineno}")}</text>',
+    ]
+    for offset, line in enumerate(shown):
+        y = 83 + offset * 16
+        line = line if len(line) <= 79 else line[:78] + "…"
+        code = line.lstrip(" ")
+        x = 44 + round((len(line) - len(code)) * 7.2, 1)
+        body.append(f'<text x="{x}" y="{y}" font-size="12" fill="{TEXT}">{esc(code)}</text>')
+        if offset < min(len(lines), 8):
+            body.append(f'<text x="32" y="{y}" font-size="10" fill="#9AA9BC" text-anchor="end">{node.lineno + offset}</text>')
+    return frame(700, 100 + 16 * len(shown), "CODE SNIPPET OF THE DAY", today.isoformat(),
+                 "\n".join(body), f"{function} from scripts/{filename}", sync=False)
+
+
+def card_licenses(repos) -> str:
+    counts = Counter()
+    for repo in repos:
+        license_info = repo["licenseInfo"]
+        if license_info is None:
+            name = "No detected license"
+        elif license_info["spdxId"] in (None, "NOASSERTION"):
+            name = "Other detected license"
+        else:
+            name = license_info["spdxId"]
+        counts[name] += 1
+    ranked = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))
+    rows = ranked[:5]
+    if len(ranked) > 5:
+        rows.append(("Remaining categories", sum(count for _, count in ranked[5:])))
+    body = []
+    for i, (name, count) in enumerate(rows):
+        y = 65 + i * 25
+        width = round(190 * count / len(repos), 1)
+        body.append(f'<text x="18" y="{y}" font-size="12" fill="{TEXT}">{esc(name)}</text>')
+        body.append(f'<path d="M229 {y - 4}h190" stroke="{LINE}" stroke-width="5"/>')
+        body.append(f'<path d="M229 {y - 4}h{width}" stroke="{CYAN}" stroke-width="5"/>')
+        body.append(f'<text x="472" y="{y}" font-size="12" fill="{TEXT}" text-anchor="end">{count}</text>')
+    if not rows:
+        body.append(f'<text x="18" y="65" font-size="12" fill="{TEXT}">No public repositories</text>')
+    body.append(f'<text x="18" y="219" font-size="10" fill="#9AA9BC">{len(repos)} owned public non-forks</text>')
+    return frame(490, 248, "LICENSES OVERVIEW", "SPDX", "\n".join(body), "Repository licenses by GitHub detection")
+
+
+def card_octocat(base, years) -> str:
+    metrics = (
+        ("Total Stars", sum(repo["stargazerCount"] for repo in base["public"]["nodes"])),
+        ("Commits", sum(year["totalCommitContributions"] for year in years.values())),
+        ("Total PRs", sum(year["totalPullRequestContributions"] for year in years.values())),
+        ("Total Issues", sum(year["totalIssueContributions"] for year in years.values())),
+        ("Contributed to", base["contributed"]["totalCount"]),
+    )
+    body = []
+    for i, (label, count) in enumerate(metrics):
+        y = 67 + i * 29
+        body.append(f'<text x="18" y="{y}" font-size="13" fill="{TEXT}">{label}</text>')
+        body.append(f'<text x="472" y="{y}" font-size="15" font-weight="700" fill="{CYAN}" text-anchor="end">{count:,}</text>')
+        body.append(f'<path d="M18 {y + 10}.5H472" stroke="{LINE}"/>')
+    body.append(f'<text x="18" y="219" font-size="10" fill="#9AA9BC">Contributed to · recent external repos</text>')
+    label = ", ".join(f"{name}: {count:,}" for name, count in metrics)
+    return frame(490, 248, "OCTOCAT STATS", "GITHUB", "\n".join(body), label)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dist")
@@ -393,6 +480,9 @@ def main() -> None:
     cards = {
         "diagnostics.svg": card_diag(base, years, days),
         "languages.svg": card_langs(base),
+        "snippet.svg": card_snippet(dt.datetime.now(TZ).date()),
+        "licenses.svg": card_licenses(base["public"]["nodes"]),
+        "octocat-stats.svg": card_octocat(base, years),
     }
     by_name = {r["name"]: r for r in base["public"]["nodes"]}
     for name in FEATURED:

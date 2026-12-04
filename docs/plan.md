@@ -11,6 +11,9 @@ _Last updated: 2026-11-18 · Mode: maintenance_
 - 2026-11-18: onboarded to the Claude workflow (this file, `CLAUDE.md`, PRD, decisions, `.gitignore`).
 
 ## Next up
+- [x] **Optimize the animated lab.** Verified the full scene, grouped LEDs, removal of blur filters, and eight preserved SMIL animations.
+- [x] **Add the terminal, categorized stack, telemetry modules, and RGB wave footer.** Checked static SVG previews, README structure, hosted icon strips, and telemetry generation with fixture data.
+- [ ] **Verify the published update.** Check the next successful workflow run, live analytics URLs, and browser animation performance.
 - [x] **Align the banner script with the committed SVG.** In `scripts/build_banner.py:480`, change the rect at x=772,y=336 to `fill="#0B0D11"` with no stroke.
   - Verify: run `python scripts/build_banner.py`, then `git status` shows `assets/` unchanged (byte-identical).
 - [x] **Remove the dead `v2` push trigger** in `.github/workflows/profile.yml` (`branches: [main]`).

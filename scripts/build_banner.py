@@ -2,7 +2,8 @@
 Builds the static artwork for the profile README:
 
   assets/madukz-space.svg   - animated electronics-lab hero scene
-  assets/footer.svg         - PCB-trace footer
+  assets/neofetch.svg       - animated terminal profile
+  assets/footer.svg         - RGB wave footer
 
 Everything is hand-placed on a 4px grid and animated with plain CSS / SMIL,
 so it renders inside GitHub's <img> sandbox (no JS, no external fonts).
@@ -12,6 +13,7 @@ so it renders inside GitHub's <img> sandbox (no JS, no external fonts).
 from __future__ import annotations
 
 import math
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,26 +65,31 @@ GLYPHS = {
 
 
 def led_sign(text: str, x0: int, y0: int, pitch: int = 8) -> str:
-    """Dot-matrix LED sign: dim LEDs everywhere, lit LEDs shimmer column by column."""
-    out = []
-    col = 0
+    """Keep the dot grid and staggered shimmer with one paint group per glyph."""
+    out = [
+        f'<defs><pattern id="led-grid" x="{x0 - pitch / 2:g}" y="{y0 - pitch / 2:g}" '
+        f'width="{pitch}" height="{pitch}" patternUnits="userSpaceOnUse">'
+        f'<circle cx="{pitch / 2:g}" cy="{pitch / 2:g}" r="2.4" fill="#11161F"/>'
+        '</pattern></defs>',
+        f'<rect x="{x0 - pitch / 2:g}" y="{y0 - pitch / 2:g}" width="{len(text) * 6 * pitch}" '
+        f'height="{7 * pitch}" fill="url(#led-grid)"/>',
+    ]
     for i, ch in enumerate(text):
+        if ch == " ":
+            continue
         glyph = GLYPHS[ch]
-        lit_cls = "ledc" if i < 6 else "leda"
-        for gx in range(6):  # 5 cols + 1 spacer
-            cx = x0 + col * pitch
-            delay = -(col * 0.045)
-            for gy in range(7):
-                cy = y0 + gy * pitch
-                on = gx < 5 and glyph[gy][gx] == "1"
-                if on:
-                    out.append(
-                        f'<circle class="{lit_cls}" cx="{cx}" cy="{cy}" r="3.1" '
-                        f'style="animation-delay:{delay:.2f}s"/>'
-                    )
-                else:
-                    out.append(f'<circle cx="{cx}" cy="{cy}" r="2.4" fill="#11161F"/>')
-            col += 1
+        color = CYAN if i < 6 else AMBER
+        # Round caps preserve the dots while a translucent stroke supplies the halo.
+        dots = " ".join(
+            f"M{x0 + (i * 6 + gx) * pitch} {y0 + gy * pitch}h.01"
+            for gy, row in enumerate(glyph) for gx, bit in enumerate(row) if bit == "1"
+        )
+        out.append(
+            f'<g class="led" stroke="{color}" stroke-linecap="round" fill="none" '
+            f'style="animation-delay:{-(i * 6 + 2) * .045:.3f}s">'
+            f'<path d="{dots}" stroke-width="8.4" opacity=".18"/>'
+            f'<path d="{dots}" stroke-width="6.2"/></g>'
+        )
     return "\n".join(out)
 
 
@@ -121,8 +128,7 @@ def hero() -> str:
     style = f"""
     <style>
       text {{ font-family: {MONO}; }}
-      .ledc {{ fill:{CYAN}; filter:url(#glowC); animation: shimmer 4.8s ease-in-out infinite; }}
-      .leda {{ fill:{AMBER}; filter:url(#glowA); animation: shimmer 4.8s ease-in-out infinite; }}
+      .led {{ animation: shimmer 4.8s ease-in-out infinite; }}
       @keyframes shimmer {{ 0%,100% {{opacity:.86}} 50% {{opacity:1}} }}
       .blink {{ animation: pulse 2.4s ease-in-out infinite; }}
       .blink-slow {{ animation: pulse 4.8s ease-in-out infinite; }}
@@ -156,13 +162,6 @@ def hero() -> str:
 
     defs = f"""
     <defs>
-      <filter id="glowC" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <filter id="glowA" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
       <pattern id="bp" width="24" height="24" patternUnits="userSpaceOnUse">
         <path d="M24 0H0V24" fill="none" stroke="{GRID}" stroke-width="1"/>
       </pattern>
@@ -255,8 +254,8 @@ def hero() -> str:
         "M90 162 L104 160 L102 166 L118 164",
     ]
     for i, d in enumerate(arcs):
-        add(f'<path class="arc" d="{d}" fill="none" stroke="#9BE9FF" stroke-width="2" '
-            f'filter="url(#glowC)" style="animation-delay:{-i * 0.38:.2f}s"/>')
+        add(f'<path class="arc" d="{d}" fill="none" stroke="#B3F0FF" stroke-width="2" '
+            f'style="animation-delay:{-i * 0.38:.2f}s"/>')
 
     # capacitors
     for i, (cx, h, col) in enumerate([(116, 34, "#2b5fb8"), (138, 26, "#2b5fb8"), (156, 40, "#1f8a6a")]):
@@ -299,7 +298,7 @@ def hero() -> str:
              (4.5, 2.5), (4.5, 3.5), (3.5, 3.5), (2.5, 3.5), (2.5, 2.5)]
     path = "M" + " L".join(f"{px + a * cell:.0f},{py + b * cell:.0f}" for a, b in route)
     add(f'<path d="{path}" fill="none" stroke="{CYAN}" stroke-width="2" stroke-dasharray="4 4" opacity=".35"/>')
-    add(f'<g><rect x="-5" y="-5" width="10" height="10" fill="{CYAN}" filter="url(#glowC)"/>'
+    add(f'<g><rect x="-5" y="-5" width="10" height="10" fill="{CYAN}"/>'
         f'<animateMotion path="{path}" dur="7s" repeatCount="indefinite" calcMode="linear"/></g>')
 
     # monitor: PCB layout --------------------------------------------------------------
@@ -327,8 +326,7 @@ def hero() -> str:
         add(f'<path d="{d}" fill="none" stroke="{col}" stroke-width="3"/>')
     for i, d in enumerate(traces):
         cls = ["", " b", " c", " b", ""][i]
-        add(f'<path class="pulse{cls}" d="{d}" fill="none" stroke="#eaffff" stroke-width="3" '
-            f'filter="url(#glowC)"/>')
+        add(f'<path class="pulse{cls}" d="{d}" fill="none" stroke="#eaffff" stroke-width="3"/>')
     # MCU + pads
     add(r(bx + 64, by + 56, 40, 30, "#1a1a1a", 'stroke="#888" stroke-width="1"'))
     for k in range(5):
@@ -399,7 +397,7 @@ def hero() -> str:
     for gy in range(286, 359, 18):
         add(f'<line x1="44" y1="{gy}" x2="162" y2="{gy}" stroke="#103a2e" stroke-width="1"/>')
     add('<g clip-path="url(#scopeClip)" shape-rendering="geometricPrecision">')
-    add(f'<path class="scope" d="{sine_path(44, 312, 14, 40, 200)}" fill="none" stroke="{GREEN}" stroke-width="2" filter="url(#glowC)"/>')
+    add(f'<path class="scope" d="{sine_path(44, 312, 14, 40, 200)}" fill="none" stroke="{GREEN}" stroke-width="2"/>')
     add(f'<path class="scope2" d="{square_path(44, 334, 350, 24, 220)}" fill="none" stroke="{AMBER}" stroke-width="1.6" opacity=".9"/>')
     add("</g>")
     for i, (kx, ky) in enumerate([(184, 294), (212, 294), (184, 326), (212, 326)]):
@@ -480,7 +478,7 @@ def hero() -> str:
     add('<rect x="772" y="336" width="26" height="10" rx="1" fill="#0B0D11"/>')
     for k in range(6):
         add(f'<rect x="{774 + k * 4}" y="334" width="2" height="2" fill="{GOLD}"/>')
-    add(f'<circle class="blink-slow" cx="804" cy="341" r="2.2" fill="{CYAN}" filter="url(#glowC)"/>')
+    add(f'<circle class="blink-slow" cx="804" cy="341" r="2.2" fill="{CYAN}"/>')
     # IMU + driver
     add('<rect x="810" y="339" width="12" height="7" rx="1" fill="#14181F"/>')
     # front sensor mast with IR emitters
@@ -502,8 +500,8 @@ def hero() -> str:
     # bench power supply -------------------------------------------------------------------------------
     add(r(880, 318, 116, 62, "#cfd4de", 'rx="3"'))
     add(r(886, 324, 104, 30, "#0b0f16"))
-    add(f'<text x="892" y="344" font-size="15" font-weight="700" fill="{RED}" filter="url(#glowA)">05.00</text>')
-    add(f'<text x="944" y="344" font-size="15" font-weight="700" fill="{GREEN}" filter="url(#glowC)">0.25</text>')
+    add(f'<text x="892" y="344" font-size="15" font-weight="700" fill="{RED}">05.00</text>')
+    add(f'<text x="944" y="344" font-size="15" font-weight="700" fill="{GREEN}">0.25</text>')
     add(f'<circle class="blink-slow" cx="892" cy="366" r="3" fill="{GREEN}"/>')
     for k, col in enumerate(["#d23030", "#1c1c1c", "#1f8a3a"]):
         add(f'<circle cx="{938 + k * 18}" cy="366" r="6" fill="{col}" stroke="#666" stroke-width="1"/>')
@@ -528,7 +526,7 @@ def hero() -> str:
     # soldering station -------------------------------------------------------------------------------------
     add(r(1084, 340, 92, 40, "#1d2436", 'rx="4"'))
     add(r(1092, 348, 44, 18, "#0b0f16"))
-    add(f'<text x="1096" y="362" font-size="13" font-weight="700" fill="{AMBER}" filter="url(#glowA)">350°</text>')
+    add(f'<text x="1096" y="362" font-size="13" font-weight="700" fill="{AMBER}">350°</text>')
     add(f'<circle class="blink" cx="1152" cy="356" r="4" fill="{RED}"/>')
     add('<circle cx="1164" cy="356" r="6" fill="#0b0f16" stroke="#4d5c80" stroke-width="2"/>')
     add('<path d="M1150 340 L1176 276" stroke="#3a3f4f" stroke-width="4" shape-rendering="geometricPrecision"/>')
@@ -536,7 +534,7 @@ def hero() -> str:
     add('<path d="M1180 266 L1186 252" stroke="#c0c6d4" stroke-width="3" shape-rendering="geometricPrecision"/>')
     for i in range(4):
         add(f'<circle class="smoke" cx="1186" cy="250" r="3.5" fill="#cfd8e8" '
-            f'style="animation-delay:{-i * 0.8:.2f}s" filter="url(#soft)"/>')
+            f'style="animation-delay:{-i * 0.8:.2f}s"/>')
 
     # ticker -----------------------------------------------------------------------------------------------------
     add(r(0, 472, W, 28, "#03060d"))
@@ -554,35 +552,94 @@ def hero() -> str:
     return "\n".join(p)
 
 
-def footer() -> str:
-    W, H = 1200, 120
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="End of datasheet">
+def neofetch() -> str:
+    """A self-contained zsh window with a pixel robot and a single blinking cursor."""
+    pixels = (
+        "00100000100",
+        "00010001000",
+        "00111111100",
+        "01101110110",
+        "11111111111",
+        "10111111101",
+        "10100000101",
+        "00011011000",
+    )
+    robot = " ".join(
+        f"M{44 + x * 12} {96 + y * 12}h12v12h-12Z"
+        for y, row in enumerate(pixels) for x, bit in enumerate(row) if bit == "1"
+    )
+    fields = (
+        ("Name", "G. Maduka Malruk"),
+        ("Role", "Electrical Engineering Undergraduate"),
+        ("", "@ University of Moratuwa"),
+        ("Focus", "Autonomous Robotics, Embedded Systems, PCB Design"),
+        ("Location", "Sri Lanka (UTC+05:30 / SLST)"),
+        ("Status", "Open to Embedded Systems & Robotics Internships"),
+        ("Orgs", "EESoc-UOM"),
+        ("Achievements", "Pull Shark, Pair Extraordinaire, Quickdraw, YOLO"),
+    )
+    details = "\n".join(
+        f'<text x="218" y="{104 + i * 23}" fill="{CYAN}" font-weight="700">{label}</text>'
+        f'<text x="346" y="{104 + i * 23}">{escape(value)}</text>'
+        if label else f'<text x="346" y="{104 + i * 23}">{escape(value)}</text>'
+        for i, (label, value) in enumerate(fields)
+    )
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="844" height="416" viewBox="0 0 844 416" role="img" aria-labelledby="title description">
+  <title id="title">G. Maduka Malruk · neofetch</title>
+  <desc id="description">Zsh terminal with a pixel robot, engineering profile, and current build plan.</desc>
   <style>
-    text {{ font-family: {MONO}; }}
-    .p {{ stroke-dasharray: 26 600; animation: f 3.2s linear infinite; }}
-    .p2 {{ animation-delay: -1.6s; }}
-    @keyframes f {{ from {{ stroke-dashoffset: 626 }} to {{ stroke-dashoffset: 0 }} }}
-    .blink {{ animation: b 1.2s steps(1) infinite; }}
-    @keyframes b {{ 50% {{ opacity: .15 }} }}
+    .cursor {{ animation:blink 1.2s step-end infinite; }}
+    @keyframes blink {{ 50% {{ opacity:0; }} }}
+    @media (prefers-reduced-motion:reduce) {{ .cursor {{ animation:none; }} }}
   </style>
-  <defs><filter id="g"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <path d="M0 40 H360 L390 70 H560" fill="none" stroke="{COPPER}" stroke-width="3"/>
-  <path d="M1200 40 H840 L810 70 H640" fill="none" stroke="#2F6FB0" stroke-width="3"/>
-  <path class="p" d="M0 40 H360 L390 70 H560" fill="none" stroke="#eaffff" stroke-width="3" filter="url(#g)"/>
-  <path class="p p2" d="M1200 40 H840 L810 70 H640" fill="none" stroke="#eaffff" stroke-width="3" filter="url(#g)"/>
-  <rect x="560" y="50" width="80" height="40" rx="3" fill="#111" stroke="#555"/>
-  {''.join(f'<rect x="{566 + i * 12}" y="44" width="6" height="6" fill="#C9A227"/><rect x="{566 + i * 12}" y="90" width="6" height="6" fill="#C9A227"/>' for i in range(6))}
-  <text x="600" y="74" font-size="11" fill="#bbb" text-anchor="middle">MM-29</text>
-  <circle cx="360" cy="40" r="5" fill="#C9A227"/><circle cx="840" cy="40" r="5" fill="#C9A227"/>
-  <circle class="blink" cx="600" cy="62" r="2.5" fill="{GREEN}"/>
-  <text x="600" y="114" font-size="12" fill="{TEXT_DIM}" text-anchor="middle" letter-spacing="3">MADUKZ SPACE · END OF DATASHEET · BUILT ON A BENCH IN SRI LANKA</text>
+  <rect x=".5" y=".5" width="843" height="415" rx="14" fill="{INK}" stroke="#344054"/>
+  <path d="M14 1h816a13 13 0 0 1 13 13v22H1V14A13 13 0 0 1 14 1Z" fill="{WALL_2}"/>
+  <path d="M1 37.5h842" stroke="#344054"/>
+  <circle cx="22" cy="19" r="4" fill="{RED}"/>
+  <circle cx="38" cy="19" r="4" fill="{AMBER}"/>
+  <circle cx="54" cy="19" r="4" fill="{GREEN}"/>
+  <rect x="24.5" y="84.5" width="171" height="125" rx="7" fill="{WALL}" stroke="#344054"/>
+  <path d="{robot}" fill="{CYAN}"/>
+  <path d="M44 223h32m8 0h20m8 0h20m8 0h20" stroke="{AMBER}" stroke-width="4"/>
+  <path d="M24 278.5h796" stroke="#344054"/>
+  <g font-family="monospace" font-size="15" fill="#E6EDF5">
+    <text x="422" y="24" text-anchor="middle" fill="#9AA9BC">maduka@lab — zsh</text>
+    <text x="24" y="66"><tspan fill="{GREEN}" font-weight="700">~ %</tspan> neofetch</text>
+    {details}
+    <text x="24" y="306"><tspan fill="{GREEN}" font-weight="700">~ %</tspan> cat ~/.plan</text>
+    <text x="24" y="332"><tspan fill="{GREEN}">[x]</tspan> Micromouse V2.0 / Neo-Mouse PCB</text>
+    <text x="24" y="355"><tspan fill="{AMBER}">[~]</tspan> Exploring embedded control &amp; DSP</text>
+    <text x="24" y="388" fill="{GREEN}" font-weight="700">~ %</text>
+  </g>
+  <rect class="cursor" x="61" y="376" width="9" height="15" rx="1" fill="{CYAN}"/>
+</svg>"""
+
+
+def footer() -> str:
+    # The path and its colors both repeat every 600 units for a seamless loop.
+    colors = ["#E5484D", "#3DD68C", "#5865F2"] * 3 + ["#E5484D"]
+    stops = "".join(f'<stop offset="{i / 9:.6f}" stop-color="{color}"/>' for i, color in enumerate(colors))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 124" width="1200" height="124" role="img" aria-labelledby="title">
+  <title id="title">MADUKZ SPACE · End of datasheet</title>
+  <style>
+    .spectrum {{ animation: flow 12s linear infinite; }}
+    @keyframes flow {{ to {{ transform:translateX(-600px); }} }}
+    @media (prefers-reduced-motion:reduce) {{ .spectrum {{ animation:none; }} }}
+  </style>
+  <defs>
+    <linearGradient id="rgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0">{stops}</linearGradient>
+  </defs>
+  <path class="spectrum" d="M0 48C100 14 200 14 300 48S500 82 600 48S800 14 900 48S1100 82 1200 48S1400 14 1500 48S1700 82 1800 48V124H0Z" fill="url(#rgb)"/>
+  <path d="M0 80C163 55 260 74 414 90S631 79 750 76S989 74 1200 80V124H0Z" fill="{INK}" opacity=".64"/>
+  <text x="600" y="104" fill="#F2F7FF" font-family="{MONO}" font-size="16" text-anchor="middle" letter-spacing="2">MADUKZ SPACE · END OF DATASHEET</text>
 </svg>"""
 
 
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "madukz-space.svg").write_text(hero(), encoding="utf-8")
-    (ASSETS / "footer.svg").write_text(footer(), encoding="utf-8")
+    (ASSETS / "madukz-space.svg").write_text(hero(), encoding="utf-8", newline="\n")
+    (ASSETS / "neofetch.svg").write_text(neofetch(), encoding="utf-8", newline="\n")
+    (ASSETS / "footer.svg").write_text(footer(), encoding="utf-8", newline="\n")
     print("assets written to", ASSETS)
 
 

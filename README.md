@@ -14,11 +14,15 @@
 <table align="center">
   <tr><td><b>Role</b></td><td>BSc (Hons) Electrical Engineering, University of Moratuwa</td></tr>
   <tr><td><b>Focus</b></td><td>Autonomous micromouse robots · embedded control · PCB design</td></tr>
-  <tr><td><b>Community</b></td><td>Active member of the Electrical Engineering Society (EESoc)</td></tr>
+  <tr><td><b>Community</b></td><td>Active member of the Electrical Engineering Society · <a href="https://github.com/EESoc-UOM">EESoc-UOM</a></td></tr>
   <tr><td><b>Portfolio</b></td><td><a href="https://www.madukamalruk.com.lk/">madukamalruk.com.lk</a></td></tr>
 </table>
 
 <br/>
+
+<div align="center">
+  <img src="assets/neofetch.svg" width="100%" alt="G. Maduka Malruk. Electrical Engineering Undergraduate at University of Moratuwa. Focused on autonomous robotics, embedded systems, and PCB design. Sri Lanka, UTC+05:30 (SLST). Open to embedded systems and robotics internships. EESoc-UOM. GitHub achievements include Pull Shark, Pair Extraordinaire, Quickdraw, and YOLO. Plan complete: Micromouse V2.0 and Neo-Mouse PCB. In progress: exploring embedded control and DSP." />
+</div>
 
 ## 01 · About
 
@@ -30,73 +34,39 @@ I design the robots, the boards that run them, and the firmware in between: sche
 ## 02 · Stack
 
 <table>
-  <tr>
-    <td><b>Languages</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/C%2B%2B-0A0D14?style=flat-square&logo=cplusplus&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Python-0A0D14?style=flat-square&logo=python&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/MATLAB-0A0D14?style=flat-square&logo=mathworks&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Assembly-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/JavaScript-0A0D14?style=flat-square&logo=javascript&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/TypeScript-0A0D14?style=flat-square&logo=typescript&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/HTML_CSS-0A0D14?style=flat-square&logo=html5&logoColor=00E5FF" />
-    </td>
-  </tr>
-  <tr>
-    <td><b>Embedded</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/STM32-0A0D14?style=flat-square&logo=stmicroelectronics&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/ESP32-0A0D14?style=flat-square&logo=espressif&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Arduino-0A0D14?style=flat-square&logo=arduino&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Raspberry_Pi-0A0D14?style=flat-square&logo=raspberrypi&logoColor=00E5FF" />
-    </td>
-  </tr>
-  <tr>
-    <td><b>PCB &amp; Electronics</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/Altium_Designer-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/KiCad-0A0D14?style=flat-square&logo=kicad&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Proteus_9-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/LTspice-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/Quilter-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/JLCPCB-0A0D14?style=flat-square" />
-    </td>
-  </tr>
-  <tr>
-    <td><b>Simulation &amp; CAD</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/Simulink-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/COMSOL_Multiphysics-0A0D14?style=flat-square" />
-      <img src="https://img.shields.io/badge/SolidWorks-0A0D14?style=flat-square&logo=solidworks&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/AutoCAD-0A0D14?style=flat-square&logo=autodesk&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/ANSYS-0A0D14?style=flat-square" />
-    </td>
-  </tr>
-  <tr>
-    <td><b>Software &amp; Data</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/React-0A0D14?style=flat-square&logo=react&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Next.js-0A0D14?style=flat-square&logo=nextdotjs&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Node.js-0A0D14?style=flat-square&logo=nodedotjs&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Express-0A0D14?style=flat-square&logo=express&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Tailwind_CSS-0A0D14?style=flat-square&logo=tailwindcss&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/TensorFlow-0A0D14?style=flat-square&logo=tensorflow&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/MongoDB-0A0D14?style=flat-square&logo=mongodb&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/MySQL-0A0D14?style=flat-square&logo=mysql&logoColor=00E5FF" />
-    </td>
-  </tr>
-  <tr>
-    <td><b>Workflow</b></td>
-    <td>
-      <img src="https://img.shields.io/badge/Git-0A0D14?style=flat-square&logo=git&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/GitHub-0A0D14?style=flat-square&logo=github&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Docker-0A0D14?style=flat-square&logo=docker&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Figma-0A0D14?style=flat-square&logo=figma&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/VS_Code-0A0D14?style=flat-square&logo=visualstudiocode&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Obsidian-0A0D14?style=flat-square&logo=obsidian&logoColor=00E5FF" />
-      <img src="https://img.shields.io/badge/Linux-0A0D14?style=flat-square&logo=linux&logoColor=00E5FF" />
-    </td>
-  </tr>
+  <thead>
+    <tr><th scope="col">Category</th><th scope="col">Stack</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Languages</th>
+      <td><img height="40" src="https://skillicons.dev/icons?i=cpp,py,matlab,js,ts&amp;theme=dark" alt="C++, Python, MATLAB, JavaScript, TypeScript" /> <kbd>Assembly</kbd></td>
+    </tr>
+    <tr>
+      <th scope="row">Embedded &amp; hardware</th>
+      <td><img height="40" src="https://skillicons.dev/icons?i=arduino,raspberrypi&amp;theme=dark" alt="Arduino and Raspberry Pi" /> <kbd>STM32</kbd> <kbd>ESP32</kbd></td>
+    </tr>
+    <tr>
+      <th scope="row">PCB, simulation &amp; CAD</th>
+      <td><kbd>Altium Designer</kbd> <kbd>KiCad</kbd> <kbd>LTspice</kbd> <kbd>Proteus</kbd> <kbd>Simulink</kbd> <kbd>COMSOL</kbd> <kbd>SolidWorks</kbd> <kbd>AutoCAD</kbd> <kbd>ANSYS</kbd> <kbd>Quilter</kbd> <kbd>JLCPCB</kbd></td>
+    </tr>
+    <tr>
+      <th scope="row">Frameworks &amp; web</th>
+      <td><img height="40" src="https://skillicons.dev/icons?i=react,nextjs,nodejs,express,tailwind&amp;theme=dark" alt="React, Next.js, Node.js, Express, Tailwind CSS" /></td>
+    </tr>
+    <tr>
+      <th scope="row">Data &amp; AI</th>
+      <td><img height="40" src="https://skillicons.dev/icons?i=mongodb,mysql,tensorflow&amp;theme=dark" alt="MongoDB, MySQL, TensorFlow" /></td>
+    </tr>
+    <tr>
+      <th scope="row">Tools &amp; IDEs</th>
+      <td><img height="40" src="https://skillicons.dev/icons?i=git,github,docker,vscode,figma,obsidian&amp;theme=dark" alt="Git, GitHub, Docker, VS Code, Figma, Obsidian" /></td>
+    </tr>
+    <tr>
+      <th scope="row">Operating systems</th>
+      <td><img height="40" src="https://skillicons.dev/icons?i=linux,windows&amp;theme=dark" alt="Linux and Windows" /></td>
+    </tr>
+  </tbody>
 </table>
 
 <br/>
@@ -187,14 +157,31 @@ flowchart LR
 <br/>
 
 <div align="center">
-  <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub stats" />
-  <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/languages.svg" alt="Top languages" />
+  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub stats" />
+</div>
+
+<div align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/languages.svg" alt="Top languages by share of code in public repositories" />
 </div>
 
 <br/>
 
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=madukamalruk&theme=synthwave&hide_border=true&background=0D1117" alt="Streak stats" />
+</div>
+
+<div align="center">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=madukamalruk&amp;theme=github_dark&amp;animation=rgb-soft" width="100%" alt="GitHub profile details and contribution activity for madukamalruk" />
+</div>
+
+<br/>
+
+<div align="center">
+  <a href="https://github.com/madukamalruk/madukamalruk/tree/main/scripts">
+    <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/snippet.svg" width="100%" alt="Code snippet of the day from a public profile generator" />
+  </a>
+  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/licenses.svg" width="48%" alt="License distribution across public non-fork repositories" />
+  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/octocat-stats.svg" width="48%" alt="Octocat stats showing total stars, commits, pull requests, issues, and external repositories contributed to" />
 </div>
 
 <p align="center"><img src="assets/trace-divider.svg" width="100%" alt="" /></p>

@@ -11,7 +11,7 @@ Public GitHub profile repo for Maduka Malruk: a datasheet-style `README.md` with
 
 ## Commands
 - Install: nothing to install
-- Rebuild banner + footer art: `python scripts/build_banner.py` (writes `assets/madukz-space.svg`, `assets/footer.svg`)
+- Rebuild artwork: `python scripts/build_banner.py` (writes `assets/madukz-space.svg`, `assets/neofetch.svg`, `assets/footer.svg`)
 - Build stat/project cards locally: `GH_TOKEN=$GH_TOKEN python scripts/telemetry.py --out dist` (needs network; token from env, never inline)
 - Syntax check: `python -m py_compile scripts/build_banner.py scripts/telemetry.py`
 - Preview locally: launch config `readme-preview` in `../.claude/launch.json` (serves this folder on port 8765)
@@ -21,7 +21,7 @@ Public GitHub profile repo for Maduka Malruk: a datasheet-style `README.md` with
 ```
 README.md                  # the profile page itself
 assets/                    # committed SVG art (banner, footer, trace divider)
-scripts/build_banner.py    # source of madukz-space.svg + footer.svg
+scripts/build_banner.py    # source of the lab, terminal, and wave footer
 scripts/telemetry.py       # renders dist/*.svg cards from the GitHub API
 .github/workflows/         # profile.yml: telemetry + snake -> `output` branch
 dist/                      # gitignored build output
@@ -35,7 +35,7 @@ docs/                      # prd.md, plan.md, decisions.md
 - Comments: explain *why*, not *what*.
 
 ## Architecture rules
-- `assets/madukz-space.svg` and `assets/footer.svg` are generated: change `scripts/build_banner.py`, then rebuild. Never hand-edit the SVG.
+- The lab, terminal, and wave footer SVGs are generated. Edit `scripts/build_banner.py`, then rebuild.
 - README live images point at `raw.githubusercontent.com/madukamalruk/madukamalruk/output/...`; the workflow is the only writer of `output`.
 - Featured project cards = `FEATURED` list in `scripts/telemetry.py`; keep it in sync with the README Build Log.
 

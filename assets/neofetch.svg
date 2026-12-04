@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="844" height="416" viewBox="0 0 844 416" role="img" aria-labelledby="title description">
+  <title id="title">G. Maduka Malruk · neofetch</title>
+  <desc id="description">Zsh terminal with a pixel robot, engineering profile, and current build plan.</desc>
+  <style>
+    .cursor { animation:blink 1.2s step-end infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    @media (prefers-reduced-motion:reduce) { .cursor { animation:none; } }
+  </style>
+  <rect x=".5" y=".5" width="843" height="415" rx="14" fill="#06070A" stroke="#344054"/>
+  <path d="M14 1h816a13 13 0 0 1 13 13v22H1V14A13 13 0 0 1 14 1Z" fill="#0D111A"/>
+  <path d="M1 37.5h842" stroke="#344054"/>
+  <circle cx="22" cy="19" r="4" fill="#E5484D"/>
+  <circle cx="38" cy="19" r="4" fill="#E0A84A"/>
+  <circle cx="54" cy="19" r="4" fill="#3DD68C"/>
+  <rect x="24.5" y="84.5" width="171" height="125" rx="7" fill="#0A0D14" stroke="#344054"/>
+  <path d="M68 96h12v12h-12Z M140 96h12v12h-12Z M80 108h12v12h-12Z M128 108h12v12h-12Z M68 120h12v12h-12Z M80 120h12v12h-12Z M92 120h12v12h-12Z M104 120h12v12h-12Z M116 120h12v12h-12Z M128 120h12v12h-12Z M140 120h12v12h-12Z M56 132h12v12h-12Z M68 132h12v12h-12Z M92 132h12v12h-12Z M104 132h12v12h-12Z M116 132h12v12h-12Z M140 132h12v12h-12Z M152 132h12v12h-12Z M44 144h12v12h-12Z M56 144h12v12h-12Z M68 144h12v12h-12Z M80 144h12v12h-12Z M92 144h12v12h-12Z M104 144h12v12h-12Z M116 144h12v12h-12Z M128 144h12v12h-12Z M140 144h12v12h-12Z M152 144h12v12h-12Z M164 144h12v12h-12Z M44 156h12v12h-12Z M68 156h12v12h-12Z M80 156h12v12h-12Z M92 156h12v12h-12Z M104 156h12v12h-12Z M116 156h12v12h-12Z M128 156h12v12h-12Z M140 156h12v12h-12Z M164 156h12v12h-12Z M44 168h12v12h-12Z M68 168h12v12h-12Z M140 168h12v12h-12Z M164 168h12v12h-12Z M80 180h12v12h-12Z M92 180h12v12h-12Z M116 180h12v12h-12Z M128 180h12v12h-12Z" fill="#00E5FF"/>
+  <path d="M44 223h32m8 0h20m8 0h20m8 0h20" stroke="#E0A84A" stroke-width="4"/>
+  <path d="M24 278.5h796" stroke="#344054"/>
+  <g font-family="monospace" font-size="15" fill="#E6EDF5">
+    <text x="422" y="24" text-anchor="middle" fill="#9AA9BC">maduka@lab — zsh</text>
+    <text x="24" y="66"><tspan fill="#3DD68C" font-weight="700">~ %</tspan> neofetch</text>
+    <text x="218" y="104" fill="#00E5FF" font-weight="700">Name</text><text x="346" y="104">G. Maduka Malruk</text>
+<text x="218" y="127" fill="#00E5FF" font-weight="700">Role</text><text x="346" y="127">Electrical Engineering Undergraduate</text>
+<text x="346" y="150">@ University of Moratuwa</text>
+<text x="218" y="173" fill="#00E5FF" font-weight="700">Focus</text><text x="346" y="173">Autonomous Robotics, Embedded Systems, PCB Design</text>
+<text x="218" y="196" fill="#00E5FF" font-weight="700">Location</text><text x="346" y="196">Sri Lanka (UTC+05:30 / SLST)</text>
+<text x="218" y="219" fill="#00E5FF" font-weight="700">Status</text><text x="346" y="219">Open to Embedded Systems &amp; Robotics Internships</text>
+<text x="218" y="242" fill="#00E5FF" font-weight="700">Orgs</text><text x="346" y="242">EESoc-UOM</text>
+<text x="218" y="265" fill="#00E5FF" font-weight="700">Achievements</text><text x="346" y="265">Pull Shark, Pair Extraordinaire, Quickdraw, YOLO</text>
+    <text x="24" y="306"><tspan fill="#3DD68C" font-weight="700">~ %</tspan> cat ~/.plan</text>
+    <text x="24" y="332"><tspan fill="#3DD68C">[x]</tspan> Micromouse V2.0 / Neo-Mouse PCB</text>
+    <text x="24" y="355"><tspan fill="#E0A84A">[~]</tspan> Exploring embedded control &amp; DSP</text>
+    <text x="24" y="388" fill="#3DD68C" font-weight="700">~ %</text>
+  </g>
+  <rect class="cursor" x="61" y="376" width="9" height="15" rx="1" fill="#00E5FF"/>
+</svg>
