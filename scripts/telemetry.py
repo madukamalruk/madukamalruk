@@ -417,52 +417,77 @@ def card_snippet(today: dt.date) -> str:
                  "\n".join(body), f"{function} from scripts/{filename}", sync=False)
 
 
+SANS = "-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,sans-serif"
+
+
+def apple_frame(w: int, h: int, title: str, subtitle: str, body: str, label: str) -> str:
+    """Clean Apple-inspired dark widget frame with sans-serif typography."""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'role="img" aria-label="{esc(label)}">\n'
+        f'<title>{esc(label)}</title>\n'
+        f'<style>\n'
+        f'  text {{ font-family: {SANS}; font-variant-numeric: tabular-nums; }}\n'
+        f'</style>\n'
+        f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="#14161B" '
+        f'stroke="#FFFFFF" stroke-opacity=".10" stroke-width="1"/>\n'
+        f'<line x1="20" y1="1.5" x2="{w - 20}" y2="1.5" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>\n'
+        f'<text x="22" y="34" font-size="14" font-weight="600" fill="#F5F5F7" letter-spacing="-0.2">{esc(title)}</text>\n'
+        f'<text x="{w - 22}" y="34" font-size="12" font-weight="500" fill="#8E95A2" text-anchor="end">{esc(subtitle)}</text>\n'
+        f'{body}\n'
+        f'</svg>\n'
+    )
+
+
 def card_licenses(repos) -> str:
     counts = Counter()
     for repo in repos:
         license_info = repo["licenseInfo"]
         if license_info is None:
-            name = "No detected license"
+            name = "Unspecified"
         elif license_info["spdxId"] in (None, "NOASSERTION"):
-            name = "Other detected license"
+            name = "Other"
         else:
             name = license_info["spdxId"]
         counts[name] += 1
     ranked = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))
-    rows = ranked[:5]
-    if len(ranked) > 5:
-        rows.append(("Remaining categories", sum(count for _, count in ranked[5:])))
+    rows = ranked[:4]
+    if len(ranked) > 4:
+        rows.append(("Other", sum(count for _, count in ranked[4:])))
+    palette = ("#0A84FF", "#30D158", "#5E5CE6", "#FF9F0A", "#8E95A2")
     body = []
+    total = max(len(repos), 1)
     for i, (name, count) in enumerate(rows):
-        y = 65 + i * 25
-        width = round(190 * count / len(repos), 1)
-        body.append(f'<text x="18" y="{y}" font-size="12" fill="{TEXT}">{esc(name)}</text>')
-        body.append(f'<path d="M229 {y - 4}h190" stroke="{LINE}" stroke-width="5"/>')
-        body.append(f'<path d="M229 {y - 4}h{width}" stroke="{CYAN}" stroke-width="5"/>')
-        body.append(f'<text x="472" y="{y}" font-size="12" fill="{TEXT}" text-anchor="end">{count}</text>')
+        y = 74 + i * 34
+        width = max(round(200 * count / total, 1), 6.0)
+        col = palette[i % len(palette)]
+        body.append(f'<text x="22" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{esc(name)}</text>')
+        body.append(f'<rect x="210" y="{y - 9}" width="200" height="8" rx="4" fill="#23262F"/>')
+        body.append(f'<rect x="210" y="{y - 9}" width="{width}" height="8" rx="4" fill="{col}"/>')
+        body.append(f'<text x="468" y="{y}" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">{count}</text>')
     if not rows:
-        body.append(f'<text x="18" y="65" font-size="12" fill="{TEXT}">No public repositories</text>')
-    body.append(f'<text x="18" y="219" font-size="10" fill="#9AA9BC">{len(repos)} owned public non-forks</text>')
-    return frame(490, 248, "LICENSES OVERVIEW", "SPDX", "\n".join(body), "Repository licenses by GitHub detection")
+        body.append('<text x="22" y="74" font-size="13" fill="#8E95A2">No public repositories</text>')
+    return apple_frame(490, 248, "Licenses", f"{len(repos)} public repos", "\n".join(body), "Repository licenses by GitHub detection")
 
 
 def card_octocat(base, years) -> str:
     metrics = (
-        ("Total Stars", sum(repo["stargazerCount"] for repo in base["public"]["nodes"])),
-        ("Commits", sum(year["totalCommitContributions"] for year in years.values())),
-        ("Total PRs", sum(year["totalPullRequestContributions"] for year in years.values())),
-        ("Total Issues", sum(year["totalIssueContributions"] for year in years.values())),
-        ("Contributed to", base["contributed"]["totalCount"]),
+        ("Total Stars", sum(repo["stargazerCount"] for repo in base["public"]["nodes"]), "#FF9F0A"),
+        ("Commits", sum(year["totalCommitContributions"] for year in years.values()), "#0A84FF"),
+        ("Pull Requests", sum(year["totalPullRequestContributions"] for year in years.values()), "#30D158"),
+        ("Issues", sum(year["totalIssueContributions"] for year in years.values()), "#5E5CE6"),
+        ("Contributed to", base["contributed"]["totalCount"], "#64D2FF"),
     )
     body = []
-    for i, (label, count) in enumerate(metrics):
-        y = 67 + i * 29
-        body.append(f'<text x="18" y="{y}" font-size="13" fill="{TEXT}">{label}</text>')
-        body.append(f'<text x="472" y="{y}" font-size="15" font-weight="700" fill="{CYAN}" text-anchor="end">{count:,}</text>')
-        body.append(f'<path d="M18 {y + 10}.5H472" stroke="{LINE}"/>')
-    body.append(f'<text x="18" y="219" font-size="10" fill="#9AA9BC">Contributed to · recent external repos</text>')
-    label = ", ".join(f"{name}: {count:,}" for name, count in metrics)
-    return frame(490, 248, "OCTOCAT STATS", "GITHUB", "\n".join(body), label)
+    for i, (label, count, col) in enumerate(metrics):
+        y = 72 + i * 32
+        body.append(f'<circle cx="26" cy="{y - 4}" r="3.5" fill="{col}"/>')
+        body.append(f'<text x="38" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{label}</text>')
+        body.append(f'<text x="468" y="{y}" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">{count:,}</text>')
+        if i < len(metrics) - 1:
+            body.append(f'<line x1="22" y1="{y + 12}" x2="468" y2="{y + 12}" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>')
+    label = ", ".join(f"{name}: {count:,}" for name, count, _ in metrics)
+    return apple_frame(490, 248, "GitHub Summary", "All time", "\n".join(body), label)
 
 
 def main() -> None:

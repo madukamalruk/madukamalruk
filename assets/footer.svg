@@ -1,14 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 124" width="1200" height="124" role="img" aria-labelledby="title">
-  <title id="title">MADUKZ SPACE · End of datasheet</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" role="presentation">
   <style>
-    .spectrum { animation: flow 12s linear infinite; }
-    @keyframes flow { to { transform:translateX(-600px); } }
-    @media (prefers-reduced-motion:reduce) { .spectrum { animation:none; } }
+    .wave { animation: drift 22s linear infinite; }
+    @keyframes drift { to { transform: translateX(-600px); } }
+    @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
   </style>
-  <defs>
-    <linearGradient id="rgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1800" y2="0"><stop offset="0.000000" stop-color="#E5484D"/><stop offset="0.111111" stop-color="#3DD68C"/><stop offset="0.222222" stop-color="#5865F2"/><stop offset="0.333333" stop-color="#E5484D"/><stop offset="0.444444" stop-color="#3DD68C"/><stop offset="0.555556" stop-color="#5865F2"/><stop offset="0.666667" stop-color="#E5484D"/><stop offset="0.777778" stop-color="#3DD68C"/><stop offset="0.888889" stop-color="#5865F2"/><stop offset="1.000000" stop-color="#E5484D"/></linearGradient>
-  </defs>
-  <path class="spectrum" d="M0 48C100 14 200 14 300 48S500 82 600 48S800 14 900 48S1100 82 1200 48S1400 14 1500 48S1700 82 1800 48V124H0Z" fill="url(#rgb)"/>
-  <path d="M0 80C163 55 260 74 414 90S631 79 750 76S989 74 1200 80V124H0Z" fill="#06070A" opacity=".64"/>
-  <text x="600" y="104" fill="#F2F7FF" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="16" text-anchor="middle" letter-spacing="2">MADUKZ SPACE · END OF DATASHEET</text>
+  <path class="wave" d="M0 34C150 22 300 22 450 34S750 46 900 34S1050 22 1200 34S1500 46 1650 34S1725 26 1800 34V72H0Z" fill="#00E5FF" fill-opacity="0.28">
+    <animate attributeName="fill" values="#00E5FF;#5E5CE6;#30D158;#FF9F0A;#FF375F;#00E5FF" dur="24s" repeatCount="indefinite"/>
+  </path>
+  <path class="wave" d="M0 42C150 32 300 32 450 42S750 52 900 42S1050 32 1200 42S1500 52 1650 42S1725 36 1800 42V72H0Z" fill="#00E5FF" fill-opacity="0.45" style="animation-duration:30s">
+    <animate attributeName="fill" values="#00E5FF;#5E5CE6;#30D158;#FF9F0A;#FF375F;#00E5FF" dur="24s" repeatCount="indefinite"/>
+  </path>
 </svg>

@@ -16,6 +16,7 @@
   <tr><td><b>Focus</b></td><td>Autonomous micromouse robots · embedded control · PCB design</td></tr>
   <tr><td><b>Community</b></td><td>Active member of the Electrical Engineering Society · <a href="https://github.com/EESoc-UOM">EESoc-UOM</a></td></tr>
   <tr><td><b>Portfolio</b></td><td><a href="https://www.madukamalruk.com.lk/">madukamalruk.com.lk</a></td></tr>
+  <tr><td><b>Blog</b></td><td><a href="https://blog.madukamalruk.com.lk/">blog.madukamalruk.com.lk</a></td></tr>
 </table>
 
 <br/>
@@ -26,7 +27,7 @@
 
 ## 01 · About
 
-I design the robots, the boards that run them, and the firmware in between: schematic and 4-layer PCB, STM32 and Arduino firmware, PID wall-following, and flood-fill navigation. My current build is the micromouse for **Team MazeRiders**, which took **1st place at InnovMind v3.0 (June 2026)** and reached the **MazeMaster 2026 Top 5**.
+I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in between — from schematic capture and 4-layer layout to PID wall-following and flood-fill navigation. Between boards, hiking and camping across Sri Lanka (Knuckles, Raksagala, Hantane) and mobile &amp; portrait photography keep me grounded.
 
 
 <p align="center"><img src="assets/trace-divider.svg" width="100%" alt="" /></p>
@@ -68,31 +69,6 @@ I design the robots, the boards that run them, and the firmware in between: sche
     </tr>
   </tbody>
 </table>
-
-<br/>
-
-<details>
-<summary><b>How a board becomes a robot</b></summary>
-<br/>
-
-```mermaid
-flowchart LR
-    PCB["Schematic &amp;<br/>4-layer PCB<br/>(KiCad / Altium)"]
-    FW["Embedded firmware<br/>(C++ on STM32 / Arduino)"]
-    CTRL["Control<br/>PID tuning"]
-    SENSE["Sensing<br/>ToF · IR · encoders"]
-    NAV["Navigation<br/>flood-fill maze solving"]
-
-    PCB --> FW --> CTRL --> SENSE --> NAV
-
-    classDef stage fill:#06070A,stroke:#00E5FF,stroke-width:1.5px,color:#E6EDF5
-    classDef goal fill:#06070A,stroke:#E0A84A,stroke-width:1.5px,color:#E6EDF5
-    class PCB,FW,CTRL,SENSE stage
-    class NAV goal
-    linkStyle default stroke:#00E5FF,stroke-width:1.5px
-```
-
-</details>
 
 <p align="center"><img src="assets/trace-divider.svg" width="100%" alt="" /></p>
 
@@ -157,11 +133,8 @@ flowchart LR
 <br/>
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub stats" />
-</div>
-
-<div align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/languages.svg" alt="Top languages by share of code in public repositories" />
+  <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub stats" />
+  <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/languages.svg" alt="Top languages by share of code in public repositories" />
 </div>
 
 <br/>
@@ -189,13 +162,18 @@ flowchart LR
 ## 06 · Contact
 
 <div align="center">
-  <a href="mailto:madukageeganage@gmail.com"><img src="https://img.shields.io/badge/Email-0A0D14?style=for-the-badge&logo=gmail&logoColor=00E5FF" /></a>
-  <a href="https://www.linkedin.com/in/maduka-malruk/"><img src="https://img.shields.io/badge/LinkedIn-0A0D14?style=for-the-badge&logo=linkedin&logoColor=00E5FF" /></a>
-  <a href="https://www.madukamalruk.com.lk/"><img src="https://img.shields.io/badge/Portfolio-0A0D14?style=for-the-badge&logo=googlechrome&logoColor=00E5FF" /></a>
-  <a href="https://www.youtube.com/@MadukaMalruk"><img src="https://img.shields.io/badge/YouTube-0A0D14?style=for-the-badge&logo=youtube&logoColor=00E5FF" /></a>
-  <a href="https://x.com/MadukaMalruk"><img src="https://img.shields.io/badge/X-0A0D14?style=for-the-badge&logo=x&logoColor=00E5FF" /></a>
+  <a href="mailto:madukageeganage@gmail.com"><img src="https://api.iconify.design/mdi/email-outline.svg?color=%239BA3B4" width="26" height="26" alt="Email" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/maduka-malruk/"><img src="https://api.iconify.design/mdi/linkedin.svg?color=%239BA3B4" width="26" height="26" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.madukamalruk.com.lk/"><img src="https://api.iconify.design/mdi/web.svg?color=%239BA3B4" width="26" height="26" alt="Portfolio" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://blog.madukamalruk.com.lk/"><img src="https://api.iconify.design/mdi/post-outline.svg?color=%239BA3B4" width="26" height="26" alt="Blog" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.youtube.com/@MadukaMalruk"><img src="https://api.iconify.design/mdi/youtube.svg?color=%239BA3B4" width="26" height="26" alt="YouTube" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://x.com/MadukaMalruk"><img src="https://api.iconify.design/ri/twitter-x-fill.svg?color=%239BA3B4" width="26" height="26" alt="X" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.instagram.com/maduka.malruk/"><img src="https://api.iconify.design/mdi/instagram.svg?color=%239BA3B4" width="26" height="26" alt="Instagram" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.facebook.com/maduka.malruk.geeganage"><img src="https://api.iconify.design/mdi/facebook.svg?color=%239BA3B4" width="26" height="26" alt="Facebook" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://discord.com/users/maduka_malruk"><img src="https://api.iconify.design/ic/baseline-discord.svg?color=%239BA3B4" width="26" height="26" alt="Discord" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://leetcode.com/u/madukamalruk/"><img src="https://api.iconify.design/simple-icons/leetcode.svg?color=%239BA3B4" width="26" height="26" alt="LeetCode" /></a>
 </div>
 
 <br/>
 
-<img src="assets/footer.svg" width="100%" alt="MADUKZ SPACE: end of datasheet" />
+<img src="assets/footer.svg" width="100%" alt="" />
