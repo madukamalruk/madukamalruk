@@ -363,7 +363,8 @@ def card_repo(repo) -> str:
 
 
 def card_snippet(today: dt.date) -> str:
-    # Rotate through curated public functions inside the maduka@lab terminal window.
+    # Rotate through curated public functions inside the maduka@lab terminal window
+    # with a single-path hopping pixel bot (GPU transform only, zero blur filters).
     samples = (
         ("build_banner.py", "sine_path"),
         ("build_banner.py", "square_path"),
@@ -376,34 +377,59 @@ def card_snippet(today: dt.date) -> str:
                 if isinstance(node, ast.FunctionDef) and node.name == function)
     lines = source.splitlines()[node.lineno - 1:node.end_lineno]
     shown = lines[:8] + (["    …"] if len(lines) > 8 else [])
-    w, h = 844, 128 + 22 * len(shown)
+
+    pixels = (
+        "00100000100",
+        "00010001000",
+        "00111111100",
+        "01101110110",
+        "11111111111",
+        "10111111101",
+        "10100000101",
+        "00011011000",
+    )
+    robot = " ".join(
+        f"M{48 + x * 11} {104 + y * 11}h11v11h-11Z"
+        for y, row in enumerate(pixels) for x, bit in enumerate(row) if bit == "1"
+    )
+    palette_bars = "".join(
+        f'<rect x="{44 + i * 33}" y="220" width="27" height="5" rx="2" fill="#E0A84A"/>'
+        for i in range(4)
+    )
+
+    w, h = 844, max(284, 128 + 22 * len(shown))
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Code Snippet of the Day">',
         f'<title>Code Snippet of the Day · {esc(function)}</title>',
         f'<style>',
         f'  text {{ font-family: {MONO}; font-size: 13px; fill: #E6EDF5; }}',
+        f'  .bot {{ animation: hop 1.4s cubic-bezier(.36,.07,.19,.97) infinite; will-change: transform; }}',
+        f'  @keyframes hop {{ 0%, 100% {{ transform: translateY(0); }} 45% {{ transform: translateY(-10px); }} 65% {{ transform: translateY(-3px); }} 80% {{ transform: translateY(-7px); }} }}',
         f'  .cur {{ animation: cur 1.1s steps(1) infinite; }}',
         f'  @keyframes cur {{ 50% {{ opacity: 0; }} }}',
-        f'  @media (prefers-reduced-motion: reduce) {{ .cur {{ animation: none; }} }}',
+        f'  @media (prefers-reduced-motion: reduce) {{ .bot, .cur {{ animation: none; }} }}',
         f'</style>',
         f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="12" fill="#06070A" stroke="#1C2330"/>',
         f'<path d="M1 12a11 11 0 0 1 11-11h{w - 24}a11 11 0 0 1 11 11v24H1Z" fill="#0A0D14"/>',
         '<circle cx="20" cy="18" r="5" fill="#FF5F56"/><circle cx="38" cy="18" r="5" fill="#FFBD2E"/><circle cx="56" cy="18" r="5" fill="#27C93F"/>',
         f'<text x="{w // 2}" y="22" fill="#8E95A2" text-anchor="middle">maduka@lab — zsh</text>',
-        f'<text x="24" y="64" fill="#3DD68C">~ % <tspan fill="#E6EDF5">code-snippet --today</tspan>'
-        f'<tspan fill="#6E7681">   # {esc(f"scripts/{filename}:{node.lineno}")} ({today.isoformat()})</tspan></text>',
+        '<rect x="26" y="76" width="166" height="132" rx="8" fill="#0A0D14" stroke="#1C2330"/>',
+        f'<path class="bot" d="{robot}" fill="#00E5FF"/>',
+        palette_bars,
+        f'<text x="216" y="64" fill="#3DD68C">~ % <tspan fill="#E6EDF5">code-snippet --today</tspan>'
+        f'<tspan fill="#6E7681">   # {esc(f"scripts/{filename}:{node.lineno}")}</tspan></text>',
     ]
     for offset, line in enumerate(shown):
         y = 94 + offset * 22
-        line = line if len(line) <= 84 else line[:83] + "…"
+        line = line if len(line) <= 62 else line[:61] + "…"
         code = line.lstrip(" ")
-        x = 64 + round((len(line) - len(code)) * 7.8, 1)
+        x = 252 + round((len(line) - len(code)) * 7.8, 1)
         if offset < min(len(lines), 8):
-            out.append(f'<text x="46" y="{y}" fill="#6E7681" text-anchor="end">{node.lineno + offset}</text>')
+            out.append(f'<text x="238" y="{y}" fill="#6E7681" text-anchor="end">{node.lineno + offset}</text>')
         out.append(f'<text x="{x}" y="{y}" fill="#E6EDF5">{esc(code)}</text>')
     cy = 104 + 22 * len(shown)
-    out.append(f'<text x="24" y="{cy}" fill="#3DD68C">~ %</text>')
-    out.append(f'<rect class="cur" x="56" y="{cy - 13}" width="9" height="16" fill="#00E5FF"/>')
+    out.append(f'<text x="216" y="{cy}" fill="#3DD68C">~ %</text>')
+    out.append(f'<rect class="cur" x="248" y="{cy - 13}" width="9" height="16" fill="#00E5FF"/>')
     out.append('</svg>')
     return "\n".join(out)
 
@@ -461,8 +487,8 @@ def card_licenses(repos) -> str:
     return apple_frame(490, 248, "Licenses", f"{len(repos)} public repos", "\n".join(body), "Repository licenses by GitHub detection")
 
 
-def card_octocat(base, years) -> str:
-    """Unified Apple-themed GitHub Summary + Licenses card."""
+def card_octocat(base, years, days) -> str:
+    """Unified Apple-themed GitHub Summary (left stats + right animated area graph + bottom Licenses)."""
     repos = base["public"]["nodes"]
     metrics = (
         ("Total Stars", sum(repo["stargazerCount"] for repo in repos), "#FF9F0A"),
@@ -484,23 +510,81 @@ def card_octocat(base, years) -> str:
     ranked_lic = sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))[:3]
     total_repos = max(len(repos), 1)
 
-    w, h = 700, 248
+    w, h = 700, 272
     body = []
+
+    # Left column: 5 GitHub summary metrics
     for i, (label, count, col) in enumerate(metrics):
-        col_idx = 0 if i < 3 else 1
-        row_idx = i if i < 3 else i - 3
-        x0 = 24 if col_idx == 0 else 366
-        x1 = 334 if col_idx == 0 else w - 24
-        y = 70 + row_idx * 30
-        body.append(f'<circle cx="{x0 + 4}" cy="{y - 4}" r="3.5" fill="{col}"/>')
-        body.append(f'<text x="{x0 + 16}" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{label}</text>')
-        body.append(f'<text x="{x1}" y="{y}" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">{count:,}</text>')
+        y = 74 + i * 24
+        body.append(f'<circle cx="28" cy="{y - 4}" r="3.5" fill="{col}"/>')
+        body.append(f'<text x="40" y="{y}" font-size="13" font-weight="500" fill="#E5E5EA">{label}</text>')
+        body.append(f'<text x="256" y="{y}" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">{count:,}</text>')
 
-    body.append(f'<line x1="24" y1="158" x2="{w - 24}" y2="158" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1"/>')
-    body.append(f'<text x="24" y="182" font-size="12" font-weight="600" fill="#8E95A2">Licenses</text>')
-    body.append(f'<text x="{w - 24}" y="182" font-size="12" fill="#8E95A2" text-anchor="end">{len(repos)} public repos</text>')
+    # Right column: 12-month smooth contribution area chart (color-cycling, zero blur)
+    monthly = Counter()
+    for date_str, c in days:
+        monthly[date_str[:7]] += c
+    months = sorted(monthly.keys())[-12:]
+    if not months:
+        months = ["2026-01"]
+    vals = [monthly[m] for m in months]
+    peak = max(vals) or 1
+    nice_max = max(50, ((peak + 49) // 50) * 50)
 
-    bar_x, bar_w, bar_y = 24, w - 48, 196
+    gx, gy, gw, gh = 292, 72, 354, 90
+    body.append(f'<text x="{gx + gw}" y="60" font-size="11" fill="#8E95A2" text-anchor="end">contributions in the last year</text>')
+
+    pts = []
+    n = len(vals)
+    for i, v in enumerate(vals):
+        px = gx + (gw * i / max(n - 1, 1))
+        py = gy + gh - (gh * v / nice_max)
+        pts.append((px, py))
+
+    # Smooth cubic Bezier spline through monthly points
+    if len(pts) == 1:
+        line_d = f"M{gx} {pts[0][1]:.1f} H{gx + gw}"
+    else:
+        segs = [f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"]
+        for i in range(len(pts) - 1):
+            x0, y0 = pts[i]
+            x1, y1 = pts[i + 1]
+            cx = (x0 + x1) / 2
+            segs.append(f"C{cx:.1f} {y0:.1f} {cx:.1f} {y1:.1f} {x1:.1f} {y1:.1f}")
+        line_d = " ".join(segs)
+    area_d = f"{line_d} L{pts[-1][0]:.1f} {gy + gh} L{pts[0][0]:.1f} {gy + gh} Z"
+
+    hue_vals = "#FF7E67;#FF9F0A;#30D158;#0A84FF;#5E5CE6;#FF7E67"
+    body.append(
+        f'<path d="{area_d}" fill="#FF7E67" fill-opacity="0.32">'
+        f'<animate attributeName="fill" values="{hue_vals}" dur="18s" repeatCount="indefinite"/></path>'
+    )
+    body.append(
+        f'<path d="{line_d}" fill="none" stroke="#FF7E67" stroke-width="2" stroke-linecap="round">'
+        f'<animate attributeName="stroke" values="{hue_vals}" dur="18s" repeatCount="indefinite"/></path>'
+    )
+
+    # Axes + ticks
+    body.append(f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="#8E95A2" stroke-opacity=".45" stroke-width="1"/>')
+    body.append(f'<line x1="{gx + gw}" y1="{gy}" x2="{gx + gw}" y2="{gy + gh}" stroke="#8E95A2" stroke-opacity=".45" stroke-width="1"/>')
+    for frac in (0.0, 0.5, 1.0):
+        ty = gy + gh - gh * frac
+        tv = int(round(nice_max * frac))
+        body.append(f'<line x1="{gx + gw}" y1="{ty:.1f}" x2="{gx + gw + 4}" y2="{ty:.1f}" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>')
+        body.append(f'<text x="{gx + gw + 7}" y="{ty + 3:.1f}" font-size="9.5" fill="#8E95A2">{tv}</text>')
+    for i, m in enumerate(months):
+        if i % 2 == 0 or i == len(months) - 1:
+            mx = gx + (gw * i / max(n - 1, 1))
+            lbl = f"{m[2:4]}/{m[5:7]}"
+            body.append(f'<line x1="{mx:.1f}" y1="{gy + gh}" x2="{mx:.1f}" y2="{gy + gh + 4}" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>')
+            body.append(f'<text x="{mx:.1f}" y="{gy + gh + 14}" font-size="9.5" fill="#8E95A2" text-anchor="middle">{lbl}</text>')
+
+    # Bottom Licenses bar (unchanged)
+    body.append(f'<line x1="24" y1="192" x2="{w - 24}" y2="192" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1"/>')
+    body.append('<text x="24" y="214" font-size="12" font-weight="600" fill="#8E95A2">Licenses</text>')
+    body.append(f'<text x="{w - 24}" y="214" font-size="12" fill="#8E95A2" text-anchor="end">{len(repos)} public repos</text>')
+
+    bar_x, bar_w, bar_y = 24, w - 48, 226
     lic_colors = ("#30D158", "#0A84FF", "#8E95A2")
     acc = 0.0
     legend_x = 24
@@ -510,8 +594,8 @@ def card_octocat(base, years) -> str:
         col = lic_colors[idx % len(lic_colors)]
         body.append(f'<rect x="{bar_x + acc:.1f}" y="{bar_y}" width="{seg:.1f}" height="8" rx="4" fill="{col}"/>')
         acc += seg + 3
-        body.append(f'<circle cx="{legend_x + 4}" cy="224" r="3.5" fill="{col}"/>')
-        body.append(f'<text x="{legend_x + 14}" y="228" font-size="12" font-weight="500" fill="#E5E5EA">{esc(lname)} ({lcount})</text>')
+        body.append(f'<circle cx="{legend_x + 4}" cy="252" r="3.5" fill="{col}"/>')
+        body.append(f'<text x="{legend_x + 14}" y="256" font-size="12" font-weight="500" fill="#E5E5EA">{esc(lname)} ({lcount})</text>')
         legend_x += 120 + len(lname) * 6
 
     label = ", ".join(f"{name}: {count:,}" for name, count, _ in metrics)
@@ -535,7 +619,7 @@ def main() -> None:
         "languages.svg": card_langs(base),
         "snippet.svg": card_snippet(dt.datetime.now(TZ).date()),
         "licenses.svg": card_licenses(base["public"]["nodes"]),
-        "octocat-stats.svg": card_octocat(base, years),
+        "octocat-stats.svg": card_octocat(base, years, days),
     }
     by_name = {r["name"]: r for r in base["public"]["nodes"]}
     for name in FEATURED:

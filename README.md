@@ -21,8 +21,13 @@
 
 ## 01 · About
 
-I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in between — from schematic capture and 4-layer layout to PID wall-following and flood-fill navigation. Between boards, hiking and camping across Sri Lanka (Knuckles, Raksagala, Hantane) and mobile &amp; portrait photography keep me grounded.
+I'm an Electrical Engineering undergraduate at the University of Moratuwa working across hardware and software — from embedded firmware, autonomous robotics, and mixed-signal / PCB design to full-stack web apps, AI workflows, and developer tools. Outside engineering, I spend time hiking, camping, and shooting mobile &amp; portrait photography.
 
+<br/>
+
+<div align="center">
+  <img src="https://streak-stats.demolab.com?user=madukamalruk&theme=synthwave&hide_border=true&background=0D1117" alt="Streak stats" />
+</div>
 
 <p align="center"><img src="assets/trace-divider.svg" width="100%" alt="" /></p>
 
@@ -115,12 +120,6 @@ I design the robots, the PCBs that run them, and the STM32 / Arduino firmware in
 <div align="center">
   <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/diagnostics.svg" alt="GitHub telemetry and streak" />
   <img width="48%" src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/languages.svg" alt="Top languages by share of code in public repositories" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=madukamalruk&amp;theme=github_dark&amp;animation=rgb-soft" width="100%" alt="GitHub profile details and contribution activity for madukamalruk" />
 </div>
 
 <br/>
