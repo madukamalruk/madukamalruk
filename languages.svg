@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 310" width="490" height="310" role="img" aria-label="Jupyter Notebook 54.7%, C++ 22.0%, Jac 5.6%, JavaScript 4.9%, TypeScript 3.1%, CSS 2.6%">
+<title>Jupyter Notebook 54.7%, C++ 22.0%, Jac 5.6%, JavaScript 4.9%, TypeScript 3.1%, CSS 2.6%</title>
+<style>
+  text { font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,sans-serif; font-variant-numeric: tabular-nums; }
+</style>
+<rect x=".5" y=".5" width="489" height="309" rx="18" fill="#14161B" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="1"/>
+<line x1="20" y1="1.5" x2="470" y2="1.5" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>
+<text x="22" y="34" font-size="14" font-weight="600" fill="#F5F5F7" letter-spacing="-0.2">Top Languages</text>
+<text x="468" y="34" font-size="12" font-weight="500" fill="#8E95A2" text-anchor="end">Top 6</text>
+<text x="22" y="78" font-size="13" font-weight="500" fill="#E5E5EA">Jupyter Notebook</text>
+<rect x="176" y="69" width="220" height="10" rx="5" fill="#23262F"/>
+<rect x="176" y="69" width="120.3" height="10" rx="5" fill="#0A84FF"/>
+<text x="468" y="78" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">54.7%</text>
+<text x="22" y="114" font-size="13" font-weight="500" fill="#E5E5EA">C++</text>
+<rect x="176" y="105" width="220" height="10" rx="5" fill="#23262F"/>
+<rect x="176" y="105" width="48.3" height="10" rx="5" fill="#5E5CE6"/>
+<text x="468" y="114" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">22.0%</text>
+<text x="22" y="150" font-size="13" font-weight="500" fill="#E5E5EA">Jac</text>
+<rect x="176" y="141" width="220" height="10" rx="5" fill="#23262F"/>
+<rect x="176" y="141" width="12.3" height="10" rx="5" fill="#30D158"/>
+<text x="468" y="150" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">5.6%</text>
+<text x="22" y="186" font-size="13" font-weight="500" fill="#E5E5EA">JavaScript</text>
+<rect x="176" y="177" width="220" height="10" rx="5" fill="#23262F"/>
+<rect x="176" y="177" width="10.8" height="10" rx="5" fill="#FF9F0A"/>
+<text x="468" y="186" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">4.9%</text>
+<text x="22" y="222" font-size="13" font-weight="500" fill="#E5E5EA">TypeScript</text>
+<rect x="176" y="213" width="220" height="10" rx="5" fill="#23262F"/>
+<rect x="176" y="213" width="6.8" height="10" rx="5" fill="#FF375F"/>
+<text x="468" y="222" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">3.1%</text>
+<text x="22" y="258" font-size="13" font-weight="500" fill="#E5E5EA">CSS</text>
+<rect x="176" y="249" width="220" height="10" rx="5" fill="#23262F"/>
+<rect x="176" y="249" width="6.0" height="10" rx="5" fill="#64D2FF"/>
+<text x="468" y="258" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">2.6%</text>
+<text x="22" y="296" font-size="11" fill="#6E7681">Public non-fork repositories</text>
+<text x="468" y="296" font-size="11" fill="#6E7681" text-anchor="end">By byte share</text>
+</svg>

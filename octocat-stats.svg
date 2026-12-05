@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 272" width="700" height="272" role="img" aria-label="Total Stars: 4, Commits: 297, Pull Requests: 21, Issues: 0, Contributed to: 1">
+<title>Total Stars: 4, Commits: 297, Pull Requests: 21, Issues: 0, Contributed to: 1</title>
+<style>
+  text { font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,sans-serif; font-variant-numeric: tabular-nums; }
+</style>
+<rect x=".5" y=".5" width="699" height="271" rx="18" fill="#14161B" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="1"/>
+<line x1="20" y1="1.5" x2="680" y2="1.5" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>
+<text x="22" y="34" font-size="14" font-weight="600" fill="#F5F5F7" letter-spacing="-0.2">GitHub Summary</text>
+<text x="678" y="34" font-size="12" font-weight="500" fill="#8E95A2" text-anchor="end">All time</text>
+<circle cx="28" cy="70" r="3.5" fill="#FF9F0A"/>
+<text x="40" y="74" font-size="13" font-weight="500" fill="#E5E5EA">Total Stars</text>
+<text x="256" y="74" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">4</text>
+<circle cx="28" cy="94" r="3.5" fill="#0A84FF"/>
+<text x="40" y="98" font-size="13" font-weight="500" fill="#E5E5EA">Commits</text>
+<text x="256" y="98" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">297</text>
+<circle cx="28" cy="118" r="3.5" fill="#30D158"/>
+<text x="40" y="122" font-size="13" font-weight="500" fill="#E5E5EA">Pull Requests</text>
+<text x="256" y="122" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">21</text>
+<circle cx="28" cy="142" r="3.5" fill="#5E5CE6"/>
+<text x="40" y="146" font-size="13" font-weight="500" fill="#E5E5EA">Issues</text>
+<text x="256" y="146" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">0</text>
+<circle cx="28" cy="166" r="3.5" fill="#64D2FF"/>
+<text x="40" y="170" font-size="13" font-weight="500" fill="#E5E5EA">Contributed to</text>
+<text x="256" y="170" font-size="14" font-weight="600" fill="#F5F5F7" text-anchor="end">1</text>
+<text x="646" y="60" font-size="11" fill="#8E95A2" text-anchor="end">contributions in the last year</text>
+<path d="M292.0 160.2 C308.1 160.2 308.1 157.9 324.2 157.9 C340.3 157.9 340.3 162.0 356.4 162.0 C372.5 162.0 372.5 161.7 388.5 161.7 C404.6 161.7 404.6 162.0 420.7 162.0 C436.8 162.0 436.8 157.9 452.9 157.9 C469.0 157.9 469.0 143.5 485.1 143.5 C501.2 143.5 501.2 149.1 517.3 149.1 C533.4 149.1 533.4 154.3 549.5 154.3 C565.5 154.3 565.5 126.8 581.6 126.8 C597.7 126.8 597.7 81.8 613.8 81.8 C629.9 81.8 629.9 131.1 646.0 131.1 L646.0 162 L292.0 162 Z" fill="#FF7E67" fill-opacity="0.32"><animate attributeName="fill" values="#FF7E67;#FF9F0A;#30D158;#0A84FF;#5E5CE6;#FF7E67" dur="18s" repeatCount="indefinite"/></path>
+<path d="M292.0 160.2 C308.1 160.2 308.1 157.9 324.2 157.9 C340.3 157.9 340.3 162.0 356.4 162.0 C372.5 162.0 372.5 161.7 388.5 161.7 C404.6 161.7 404.6 162.0 420.7 162.0 C436.8 162.0 436.8 157.9 452.9 157.9 C469.0 157.9 469.0 143.5 485.1 143.5 C501.2 143.5 501.2 149.1 517.3 149.1 C533.4 149.1 533.4 154.3 549.5 154.3 C565.5 154.3 565.5 126.8 581.6 126.8 C597.7 126.8 597.7 81.8 613.8 81.8 C629.9 81.8 629.9 131.1 646.0 131.1" fill="none" stroke="#FF7E67" stroke-width="2" stroke-linecap="round"><animate attributeName="stroke" values="#FF7E67;#FF9F0A;#30D158;#0A84FF;#5E5CE6;#FF7E67" dur="18s" repeatCount="indefinite"/></path>
+<line x1="292" y1="162" x2="646" y2="162" stroke="#8E95A2" stroke-opacity=".45" stroke-width="1"/>
+<line x1="646" y1="72" x2="646" y2="162" stroke="#8E95A2" stroke-opacity=".45" stroke-width="1"/>
+<line x1="646" y1="162.0" x2="650" y2="162.0" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="653" y="165.0" font-size="9.5" fill="#8E95A2">0</text>
+<line x1="646" y1="117.0" x2="650" y2="117.0" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="653" y="120.0" font-size="9.5" fill="#8E95A2">175</text>
+<line x1="646" y1="72.0" x2="650" y2="72.0" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="653" y="75.0" font-size="9.5" fill="#8E95A2">350</text>
+<line x1="292.0" y1="162" x2="292.0" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="292.0" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/01</text>
+<line x1="356.4" y1="162" x2="356.4" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="356.4" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/03</text>
+<line x1="420.7" y1="162" x2="420.7" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="420.7" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/05</text>
+<line x1="485.1" y1="162" x2="485.1" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="485.1" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/07</text>
+<line x1="549.5" y1="162" x2="549.5" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="549.5" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/09</text>
+<line x1="613.8" y1="162" x2="613.8" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="613.8" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/11</text>
+<line x1="646.0" y1="162" x2="646.0" y2="166" stroke="#8E95A2" stroke-opacity=".55" stroke-width="1"/>
+<text x="646.0" y="176" font-size="9.5" fill="#8E95A2" text-anchor="middle">26/12</text>
+<line x1="24" y1="192" x2="676" y2="192" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1"/>
+<text x="24" y="214" font-size="12" font-weight="600" fill="#8E95A2">Licenses</text>
+<text x="676" y="214" font-size="12" fill="#8E95A2" text-anchor="end">12 public repos</text>
+<rect x="24.0" y="226" width="271.7" height="8" rx="4" fill="#30D158"/>
+<circle cx="28" cy="252" r="3.5" fill="#30D158"/>
+<text x="38" y="256" font-size="12" font-weight="500" fill="#E5E5EA">MIT (5)</text>
+<rect x="298.7" y="226" width="380.3" height="8" rx="4" fill="#0A84FF"/>
+<circle cx="166" cy="252" r="3.5" fill="#0A84FF"/>
+<text x="176" y="256" font-size="12" font-weight="500" fill="#E5E5EA">Unspecified (7)</text>
+</svg>

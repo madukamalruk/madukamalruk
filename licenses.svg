@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 248" width="490" height="248" role="img" aria-label="Repository licenses by GitHub detection">
+<title>Repository licenses by GitHub detection</title>
+<style>
+  text { font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI',Roboto,sans-serif; font-variant-numeric: tabular-nums; }
+</style>
+<rect x=".5" y=".5" width="489" height="247" rx="18" fill="#14161B" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="1"/>
+<line x1="20" y1="1.5" x2="470" y2="1.5" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1"/>
+<text x="22" y="34" font-size="14" font-weight="600" fill="#F5F5F7" letter-spacing="-0.2">Licenses</text>
+<text x="468" y="34" font-size="12" font-weight="500" fill="#8E95A2" text-anchor="end">12 public repos</text>
+<text x="22" y="74" font-size="13" font-weight="500" fill="#E5E5EA">Unspecified</text>
+<rect x="210" y="65" width="200" height="8" rx="4" fill="#23262F"/>
+<rect x="210" y="65" width="116.7" height="8" rx="4" fill="#0A84FF"/>
+<text x="468" y="74" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">7</text>
+<text x="22" y="108" font-size="13" font-weight="500" fill="#E5E5EA">MIT</text>
+<rect x="210" y="99" width="200" height="8" rx="4" fill="#23262F"/>
+<rect x="210" y="99" width="83.3" height="8" rx="4" fill="#30D158"/>
+<text x="468" y="108" font-size="13" font-weight="600" fill="#F5F5F7" text-anchor="end">5</text>
+</svg>
