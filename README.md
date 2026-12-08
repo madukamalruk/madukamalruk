@@ -79,7 +79,7 @@ I'm an Electrical Engineering undergraduate at the University of Moratuwa workin
 <a href="https://github.com/madukamalruk/Micromouse-V2.0"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-Micromouse-V2.0.svg" width="100%" alt="Micromouse-V2.0" /></a>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/madukamalruk/Neo-Mouse-PCB"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-Neo-Mouse-PCB.svg" width="100%" alt="Neo-Mouse-PCB" /></a>
+<a href="https://github.com/madukamalruk/ALII-Discrete-DSP-System"><img src="https://raw.githubusercontent.com/madukamalruk/madukamalruk/output/repo-ALII-Discrete-DSP-System.svg" width="100%" alt="ALII-Discrete-DSP-System" /></a>
 </td>
 </tr>
 <tr>

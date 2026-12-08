@@ -37,7 +37,7 @@ TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
 FEATURED = [
     "Micromouse-V2.0",
-    "Neo-Mouse-PCB",
+    "ALII-Discrete-DSP-System",
     "uom-maze-solver-2025",
     "unipathlk-v1",
 ]
