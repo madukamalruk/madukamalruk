@@ -99,7 +99,7 @@ I'm an Electrical Engineering undergraduate at the University of Moratuwa workin
 | When | Event | Outcome |
 | :--- | :--- | :--- |
 | Jun 2026 | InnovMind v3.0 Micromouse Competition | **1st place**, Team MazeRiders |
-| 2026 | MazeMaster 2026 | **Top 5 finalist** |
+| 2026 | MazeMaster 2026 | **Top 4 finalist** |
 | 2026 | SLIoT Challenge 2026 (University category) | Proposed and built a Raspberry Pi 4 IoT hidden-camera detector |
 
 
